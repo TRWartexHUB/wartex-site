@@ -11990,7 +11990,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   if (!login || !account || !avatar || !name) return;
 
   const tokenKey = "wartex_email_session";
-  const accountsKey = "wartex_discord_accounts";
+  const accountsKey = "wartex_email_accounts";
   const statsPrefix = "wartex_profile_stats_";
   const token = () => sessionStorage.getItem(tokenKey);
   let currentUser = null;
@@ -12172,6 +12172,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     currentUser = null;
     showLogin();
     menu?.classList.add("hidden");
+    window.dispatchEvent(new Event("wartex:auth-changed"));
     try { if (saved) await fetch(API + "/api/auth/logout", { method:"POST", headers:{ "Authorization":"Bearer " + saved } }); } catch (_) {}
   });
   document.addEventListener("visibilitychange", () => {
@@ -14185,7 +14186,7 @@ dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-
   }catch(err){showErr(err.message);btn.disabled=false;}});
 
  // ---------- buttons ----------
- window.addEventListener('wartex:auth-changed',async()=>{try{await loadMe();refreshAcct();if(me&&sessionStorage.getItem(AFTER)==='sell'){sessionStorage.removeItem(AFTER);await go('dash');}}catch(err){console.warn('Market hesabı yenilenemedi:',err);}});
+ window.addEventListener('wartex:auth-changed',async()=>{try{await loadMe();refreshAcct();if(me&&sessionStorage.getItem(AFTER)==='sell'){sessionStorage.removeItem(AFTER);await go('dash');}else if(me&&dlg.open){viewDash();}}catch(err){console.warn('Market hesabı yenilenemedi:',err);}});
  document.addEventListener('click',e=>{const t=e.target.closest('#wxMarketWorkspace [data-wm-open-store],#wmAccountBtn');if(!t||!page.contains(t))return;e.preventDefault();e.stopImmediatePropagation();
   if(t.id==='wmAccountBtn')return go(tok()?'dash':'login');
   go(t.dataset.wmSellView||'dash');},true);
