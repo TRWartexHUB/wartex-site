@@ -1,0 +1,14 @@
+name = "wartex-market-api"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Mevcut Discord giriş servisin. Oturum bu servise sorularak doğrulanır.
+AUTH_API = "https://wartex-auth-apiyaz.mustimoruk11.workers.dev"
+# Yönetici Discord kullanıcı ID'leri (virgülle). Bu kişiler her mağaza/ürünü kaldırabilir.
+ADMIN_IDS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wartex-market"
+database_id = "BURAYA_D1_ID_YAZILACAK"

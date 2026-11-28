@@ -13522,7 +13522,7 @@ dialog.wm-detail::backdrop{background:rgba(0,0,0,.7)}
 (function(){
  const page=document.getElementById('wxMarketWorkspace');if(!page)return;
  const $=(s,r=page)=>r.querySelector(s),$$=(s,r=page)=>[...r.querySelectorAll(s)];
- const products=$$('.wm-product'),grid=$('.wm-products'),head=$('.wm-products-head'),heading=$('h2',head),sub=$('p',head);
+ let products=$$('.wm-product'),grid=$('.wm-products'),head=$('.wm-products-head'),heading=$('h2',head),sub=$('p',head);
  const search=$('#wmSearch'),subText=sub?sub.textContent:'';
  products.forEach((p,i)=>p.dataset.order=i);
  const norm=s=>String(s||'').toLocaleLowerCase('tr-TR');
@@ -13617,8 +13617,8 @@ dialog.wm-detail::backdrop{background:rgba(0,0,0,.7)}
  cta.addEventListener('click',e=>{if(cta.getAttribute('aria-disabled')==='true')e.preventDefault();});
 
  // honest markers for parts that need a backend
- $$('[data-wx-notice]').forEach(b=>{if(b.closest('.wm-top-actions,.wm-sell-banner')&&!b.querySelector('.wx-soon')){const s=document.createElement('em');s.className='wx-soon';s.textContent='Yakında';b.appendChild(s);}});
  const home=$('.wm-iconbtn');if(home)home.setAttribute('aria-label','Ana menüye dön');
+ window.__wmMarket={set(list){products=[...list];products.forEach((p,i)=>p.dataset.order=i);apply();}};
  apply();
 })();
 (function(){
@@ -14065,6 +14065,155 @@ dialog.wm-detail::backdrop{background:rgba(0,0,0,.7)}
  document.addEventListener('click',e=>{const t=e.target.closest('[data-wx-detail]');if(t)last=t.dataset.wxDetail;},true);
  new MutationObserver(()=>{if(modal.hidden||!V[last])return;const v=modal.querySelector('#wxDetailVisual');if(v&&v.dataset.wxKey!==last){v.dataset.wxKey=last;v.className='wx-detail-visual';v.innerHTML=V[last]();}}).observe(modal,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(()=>{const v=modal.querySelector('#wxDetailVisual');if(modal.hidden&&v)delete v.dataset.wxKey;}).observe(modal,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+
+<style id="wx-market-seller-style">
+#wxMarketWorkspace .wm-product-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wxMarketWorkspace .wm-product-image.has-img{background:#0b0c0e}
+dialog.wm-sell{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid #3a3f46;border-radius:18px;background:#14161a;color:#e6e9ed;box-shadow:0 30px 90px #000c;overflow:auto}
+dialog.wm-sell::backdrop{background:rgba(4,5,7,.78)}
+.wm-sell-in{padding:24px}
+.wm-sell h2{font-size:21px;font-weight:900;color:#fff}
+.wm-sell h3{font-size:13px;font-weight:800;letter-spacing:.1em;color:#9aa4b0;margin:20px 0 10px}
+.wm-sell p.lead{margin:8px 0 0;color:#a3adb9;font-size:14px;line-height:1.7}
+dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-x{background:#1b1f25;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:1px solid #3a3f46;color:#cfd5dc;font-size:16px}
+.wm-sell label{display:block;margin-top:14px;font-size:12px;font-weight:700;color:#aeb7c2}
+.wm-sell input[type=text],.wm-sell select,.wm-sell textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #373d45;border-radius:10px;background:#0e1013;color:#eef1f4;font-size:14px}
+.wm-sell textarea{min-height:110px;resize:vertical;line-height:1.6}
+.wm-sell input:focus,.wm-sell select:focus,.wm-sell textarea:focus{outline:2px solid #b94a5b;outline-offset:1px}
+.wm-sell small.hint{display:block;margin-top:5px;color:#7f8996;font-size:12px}
+.wm-sell-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;background:#8b2635;border:1px solid #b94a5b;color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.wm-sell-btn:hover{background:#a02d3f}.wm-sell-btn[disabled]{opacity:.55;cursor:wait}
+.wm-sell-btn.ghost{background:transparent;border-color:#4a515b;color:#d4d9df}.wm-sell-btn.ghost:hover{border-color:#8a929c}
+.wm-sell-btn.danger{background:transparent;border-color:#6b2b34;color:#e0909c}
+.wm-sell-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.wm-sell-err{margin-top:14px;padding:11px 13px;border:1px solid #7a2b36;border-radius:10px;background:#2a1216;color:#f0b3bc;font-size:13px;line-height:1.55}
+.wm-sell-err[hidden]{display:none}
+.wm-sell-rules{margin-top:18px;padding:13px 14px;border:1px solid #333a43;border-radius:12px;background:#101317;color:#a3adb9;font-size:12.5px;line-height:1.7}
+.wm-sell-rules b{color:#e6e9ed}
+.wm-sell-store{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px;border:1px solid #333a43;border-radius:12px;background:#101317}
+.wm-sell-store>span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#2a1419;border:1px solid #8b2635;color:#e0909c;font-weight:900}
+.wm-sell-store b{display:block;font-size:15px}.wm-sell-store small{color:#8e98a5;font-size:12px}
+.wm-sell-item{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #2d333b;border-radius:12px;background:#101317;margin-top:8px}
+.wm-sell-item img,.wm-sell-item i.ph{flex:none;width:54px;height:54px;border-radius:9px;object-fit:cover;background:#1c2026;display:grid;place-items:center}
+.wm-sell-item div{min-width:0;flex:1}.wm-sell-item b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wm-sell-item small{color:#8e98a5;font-size:12px}
+.wm-sell-item button{padding:7px 11px;border:1px solid #444b55;border-radius:8px;font-size:12px;color:#d4d9df}.wm-sell-item button.danger{border-color:#6b2b34;color:#e0909c}
+.wm-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.wm-thumb{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid #373d45}
+.wm-thumb img{width:100%;height:100%;object-fit:cover}.wm-thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#000b;color:#fff;font-size:12px}
+.wm-add-photo{width:86px;height:86px;border:1px dashed #4a515b;border-radius:10px;color:#9aa4b0;font-size:12px;display:grid;place-items:center;text-align:center;cursor:pointer}
+.wm-add-photo:hover{border-color:#b94a5b;color:#fff}
+.wm-view-gal{display:grid;gap:10px}
+.wm-view-main{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;background:#0b0c0e;border:1px solid #2d333b}
+.wm-view-thumbs{display:flex;gap:8px;flex-wrap:wrap}.wm-view-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #373d45;cursor:pointer}
+.wm-view-feats{margin:0;padding:0;list-style:none;display:grid;gap:8px}.wm-view-feats li{display:flex;gap:9px;font-size:14px;color:#d4d9df}.wm-view-feats li::before{content:"✓";color:#9fd2ae;font-weight:900}
+.wm-view-desc{white-space:pre-wrap;color:#c4ccd6;font-size:14px;line-height:1.75}
+.wm-view-seller{margin-top:18px;padding:13px 14px;border:1px solid #333a43;border-radius:12px;background:#101317;font-size:13px;color:#a3adb9;line-height:1.65}
+.wm-view-seller b{color:#fff}
+.wm-acct-name{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script id="wx-market-seller">
+(function(){
+ const page=document.getElementById('wxMarketWorkspace');if(!page)return;
+ const MARKET_API='https://wartex-market-api.mustimoruk11.workers.dev',AUTH_API='https://wartex-auth-apiyaz.mustimoruk11.workers.dev',TOKEN_KEY='wartex_discord_session',AFTER='wx_after_login';
+ const $=(s,r=page)=>r.querySelector(s),$$=(s,r=page)=>[...r.querySelectorAll(s)];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const idOk=s=>/^[\w-]{8,64}$/.test(s)?s:'';
+ const CAT={key:'Dijital Key & Lisans',game:'Oyun Hesapları',software:'Yazılım & Araçlar',design:'Grafik & Tasarım'};
+ const CATLBL={key:'DİJİTAL LİSANS',game:'OYUN HESABI',software:'YAZILIM & ARAÇLAR',design:'GRAFİK & TASARIM'};
+ const ICON={key:'fa-key',game:'fa-gamepad',software:'fa-laptop-code',design:'fa-pen-ruler'};
+ const tok=()=>{try{return sessionStorage.getItem(TOKEN_KEY)||'';}catch(_){return '';}};
+ const imgUrl=id=>MARKET_API+'/api/market/image/'+idOk(id);
+ async function api(path,opt={}){
+  const h={...(opt.headers||{})};if(opt.body)h['Content-Type']='application/json';const t=tok();if(t)h.Authorization='Bearer '+t;
+  let r;try{r=await fetch(MARKET_API+'/api/market'+path,{...opt,headers:h,cache:'no-store'});}catch(_){throw Object.assign(new Error('Market servisine ulaşılamadı. Lütfen daha sonra tekrar dene.'),{net:true});}
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'İşlem başarısız.'),{status:r.status});return d;}
+
+ // ---------- remove "Yakında" markers: these parts are live now ----------
+ $$('.wm-top-actions .wx-soon,.wm-sell-banner .wx-soon').forEach(e=>e.remove());
+ const acct=$('.wm-top-actions button:not([data-wm-open-store]):not(.wm-iconbtn)');
+ if(acct){acct.removeAttribute('data-wx-notice');acct.id='wmAccountBtn';}
+ $$('.wm-top-actions [data-wm-open-store]').forEach(b=>b.dataset.wmSellView='dash');
+ $$('.wm-sell-banner [data-wm-open-store]').forEach(b=>b.dataset.wmSellView='new');
+
+ // ---------- live listings ----------
+ const grid=$('.wm-products');
+ const sampleCards=$$('.wm-product',grid);
+ function card(p){const a=document.createElement('article');a.className='wm-product';a.dataset.real=p.id;
+  const ph=p.images&&p.images[0];
+  a.innerHTML='<div class="wm-product-image wm-art-'+(p.category==='game'?'game':p.category==='software'?'soft':'key')+(ph?' has-img':'')+'">'+(ph?'<img loading="lazy" alt="" src="'+esc(imgUrl(ph))+'">':'<i class="fa-solid '+(ICON[p.category]||'fa-box')+'"></i>')+'</div><div class="wm-product-info"><small>'+esc(CATLBL[p.category]||'')+'</small><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||'')+'</p><div class="wm-product-bottom"><b>'+esc(p.store_name)+'</b><button type="button" data-wm-real>İncele</button></div></div>';return a;}
+ async function loadListings(){
+  try{const d=await api('/products');const list=d.products||[];
+   $$('.wm-product[data-real]',grid).forEach(n=>n.remove());
+   if(!list.length){sampleCards.forEach(c=>c.hidden=false);window.__wmMarket&&window.__wmMarket.set(sampleCards);return;}
+   sampleCards.forEach(c=>{c.hidden=true;});
+   const nodes=list.map(card);nodes.forEach(n=>grid.appendChild(n));window.__wmMarket&&window.__wmMarket.set(nodes);
+  }catch(_){/* servis yoksa örnek ilanlar görünür kalır */}}
+
+ // ---------- dialogs ----------
+ const dlg=document.createElement('dialog');dlg.className='wm-sell';dlg.setAttribute('aria-labelledby','wmSellTitle');page.appendChild(dlg);
+ const open=()=>{if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','');}};
+ const close=()=>{dlg.close?dlg.close():dlg.removeAttribute('open');};
+ dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
+ const shell=(inner)=>{dlg.innerHTML='<div class="wm-sell-in"><button type="button" class="wm-sell-x" data-close aria-label="Kapat">✕</button>'+inner+'</div>';};
+ const RULES='<div class="wm-sell-rules"><b>İlan kuralları:</b> Hile (cheat), exploit, zararlı yazılım, çalıntı hesap ve yasa dışı ürünler yasaktır; bu tür ilanlar kaldırılır. WARTEX ödeme almaz, ürünü satmaz ve teslim etmez: ilan yalnızca tanıtım içindir, alıcı ile satıcı iletişimi ve ödemeyi kendi aralarında yürütür.</div>';
+ let me=null;
+ async function loadMe(){if(!tok()){me=null;return null;}try{me=await api('/me');}catch(e){me=null;if(e.status===401){try{sessionStorage.removeItem(TOKEN_KEY);}catch(_){}}else throw e;}return me;}
+ function refreshAcct(){if(!acct)return;const n=me&&me.user?(me.user.name||'Hesabım'):'';acct.innerHTML=n?'<i class="fa-regular fa-user"></i> <span class="wm-acct-name">'+esc(n)+'</span>':'<i class="fa-regular fa-user"></i> Giriş / Kayıt';}
+
+ function viewLogin(){shell('<h2 id="wmSellTitle">Satıcı olmak için giriş yap</h2><p class="lead">WARTEX Market’te mağaza açmak ücretsizdir. Discord hesabınla giriş yap, mağaza adını belirle ve ilanlarını ekle.</p>'+RULES+'<div class="wm-sell-row"><button type="button" class="wm-sell-btn" data-login><i class="fa-brands fa-discord"></i> Discord ile giriş yap</button><button type="button" class="wm-sell-btn ghost" data-close>Vazgeç</button></div>');}
+ function viewStore(){const s=me.store;shell('<h2 id="wmSellTitle">'+(s?'Mağazayı düzenle':'Mağazanı oluştur')+'</h2><p class="lead">Mağaza adın ilanlarında alıcıların göreceği satıcı adıdır.</p><form data-form="store" novalidate><label>Mağaza adı<input type="text" name="name" maxlength="40" required value="'+esc(s?s.name:'')+'" placeholder="Örn. Ali Yazılım"></label><label>Kısa tanıtım (isteğe bağlı)<textarea name="description" maxlength="300" style="min-height:80px" placeholder="Ne sattığını kısaca anlat">'+esc(s?s.description:'')+'</textarea></label><div class="wm-sell-err" hidden></div>'+RULES+'<div class="wm-sell-row"><button class="wm-sell-btn" type="submit">'+(s?'Kaydet':'Mağazayı aç')+'</button><button type="button" class="wm-sell-btn ghost" data-view="dash">Vazgeç</button></div></form>');}
+ function viewDash(){const s=me.store;if(!s)return viewStore();
+  shell('<h2 id="wmSellTitle">Mağazam</h2><div class="wm-sell-store"><span>'+esc(s.name.slice(0,1).toUpperCase())+'</span><div><b>'+esc(s.name)+'</b><small>'+esc(me.user.name)+' · '+me.products.length+' ilan</small></div><button type="button" class="wm-sell-btn ghost" style="margin-left:auto" data-view="store">Düzenle</button></div><div class="wm-sell-row" style="margin-top:14px"><button type="button" class="wm-sell-btn" data-view="product">+ Yeni ilan ekle</button></div><h3>İLANLARIM</h3>'+(me.products.length?me.products.map(p=>'<div class="wm-sell-item">'+(p.images[0]?'<img alt="" src="'+esc(imgUrl(p.images[0]))+'">':'<i class="ph fa-solid '+(ICON[p.category]||'fa-box')+'"></i>')+'<div><b>'+esc(p.title)+'</b><small>'+esc(CAT[p.category]||'')+'</small></div><button type="button" data-edit="'+esc(p.id)+'">Düzenle</button><button type="button" class="danger" data-del="'+esc(p.id)+'">Sil</button></div>').join(''):'<p class="lead">Henüz ilanın yok. “Yeni ilan ekle” ile başla.</p>')+'<div class="wm-sell-row"><button type="button" class="wm-sell-btn ghost" data-logout>Çıkış yap</button></div>');}
+ let draft=null;
+ function viewProduct(id){const p=id?me.products.find(x=>x.id===id):null;draft={id:p?p.id:null,keep:p?[...p.images]:[],files:[]};
+  shell('<h2 id="wmSellTitle">'+(p?'İlanı düzenle':'Yeni ilan')+'</h2><form data-form="product" novalidate><label>Başlık<input type="text" name="title" maxlength="80" required value="'+esc(p?p.title:'')+'" placeholder="Örn. Antivirüs 1 Yıllık Lisans"></label><label>Kategori<select name="category">'+Object.entries(CAT).map(([k,v])=>'<option value="'+k+'"'+(p&&p.category===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Açıklama<textarea name="description" maxlength="1500" required placeholder="Ürünü detaylı anlat: ne içerir, nasıl teslim edilir, uyumluluk, koşullar…">'+esc(p?p.description:'')+'</textarea></label><label>Özellikler<textarea name="features" style="min-height:96px" placeholder="Her satıra bir özellik yaz&#10;1 yıl geçerli&#10;3 cihaz desteği">'+esc(p?p.features.join('\n'):'')+'</textarea><small class="hint">En fazla 10 özellik, her satıra bir tane.</small></label><label>Fotoğraflar (en fazla 4)<div class="wm-thumbs" data-thumbs></div><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-file><small class="hint">JPG, PNG veya WebP. Görseller otomatik küçültülür.</small></label><div class="wm-sell-err" hidden></div>'+RULES+'<div class="wm-sell-row"><button class="wm-sell-btn" type="submit">'+(p?'Kaydet':'Yayınla')+'</button><button type="button" class="wm-sell-btn ghost" data-view="dash">Vazgeç</button></div></form>');renderThumbs();}
+ function renderThumbs(){const box=$('[data-thumbs]',dlg);if(!box)return;box.innerHTML=draft.keep.map((id,i)=>'<div class="wm-thumb"><img alt="" src="'+esc(imgUrl(id))+'"><button type="button" data-rm-keep="'+i+'" aria-label="Kaldır">✕</button></div>').join('')+draft.files.map((f,i)=>'<div class="wm-thumb"><img alt="" src="'+esc(f.preview)+'"><button type="button" data-rm-file="'+i+'" aria-label="Kaldır">✕</button></div>').join('')+(draft.keep.length+draft.files.length<4?'<button type="button" class="wm-add-photo" data-pick>+ Fotoğraf<br>ekle</button>':'');}
+ async function shrink(file){const bmp=await createImageBitmap(file);const sc=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);for(const q of [.85,.75,.62,.5,.4]){const d=c.toDataURL('image/jpeg',q);if(d.length<430000)return d;}throw new Error('Görsel çok büyük, daha küçük bir görsel seç.');}
+ const showErr=(m)=>{const e=$('.wm-sell-err',dlg);if(e){e.textContent=m;e.hidden=!m;}};
+
+ async function go(view,arg){try{if(!tok()){viewLogin();open();return;}await loadMe();refreshAcct();if(!me){viewLogin();open();return;}if(view==='dash')viewDash();else if(view==='store')viewStore();else if(view==='product')viewProduct(arg);else if(view==='new')(me.store?viewProduct():viewStore());}catch(e){shell('<h2 id="wmSellTitle">Bir sorun oluştu</h2><div class="wm-sell-err">'+esc(e.message)+'</div><div class="wm-sell-row"><button type="button" class="wm-sell-btn ghost" data-close>Kapat</button></div>');}open();}
+ dlg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-close'))return close();
+  if(t.hasAttribute('data-login')){try{sessionStorage.setItem(AFTER,'sell');}catch(_){}location.href=AUTH_API+'/api/auth/discord/start';return;}
+  if(t.dataset.view){if(t.dataset.view==='product')return go('product');return go(t.dataset.view);}
+  if(t.hasAttribute('data-edit'))return go('product',t.dataset.edit);
+  if(t.hasAttribute('data-pick')){$('[data-file]',dlg).click();return;}
+  if(t.dataset.rmKeep!==undefined){draft.keep.splice(+t.dataset.rmKeep,1);return renderThumbs();}
+  if(t.dataset.rmFile!==undefined){draft.files.splice(+t.dataset.rmFile,1);return renderThumbs();}
+  if(t.hasAttribute('data-logout')){try{await fetch(AUTH_API+'/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+tok()}});}catch(_){}try{sessionStorage.removeItem(TOKEN_KEY);}catch(_){}me=null;refreshAcct();close();location.reload();return;}
+  if(t.dataset.del){if(!confirm('Bu ilan kalıcı olarak silinsin mi?'))return;try{await api('/products/'+t.dataset.del,{method:'DELETE'});await loadListings();await go('dash');}catch(err){alert(err.message);}}
+ });
+ dlg.addEventListener('change',async e=>{if(!e.target.matches('[data-file]'))return;const room=4-draft.keep.length-draft.files.length;const files=[...e.target.files].slice(0,Math.max(0,room));e.target.value='';showErr('');for(const f of files){try{const data=await shrink(f);draft.files.push({data,preview:data});}catch(err){showErr(err.message||'Görsel işlenemedi.');}}renderThumbs();});
+ dlg.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,kind=form.dataset.form,btn=$('button[type=submit]',form);const f=new FormData(form);btn.disabled=true;showErr('');
+  try{
+   if(kind==='store'){await api('/store',{method:'PUT',body:JSON.stringify({name:f.get('name'),description:f.get('description')})});await loadMe();refreshAcct();await loadListings();viewDash();}
+   else{const ids=[...draft.keep];for(const img of draft.files){const r=await api('/images',{method:'POST',body:JSON.stringify({data:img.data})});ids.push(r.id);}
+    const body=JSON.stringify({title:f.get('title'),category:f.get('category'),description:f.get('description'),features:String(f.get('features')||'').split('\n'),images:ids});
+    await api(draft.id?'/products/'+draft.id:'/products',{method:draft.id?'PUT':'POST',body});await loadMe();await loadListings();viewDash();}
+  }catch(err){showErr(err.message);btn.disabled=false;}});
+
+ // ---------- buttons ----------
+ document.addEventListener('click',e=>{const t=e.target.closest('#wxMarketWorkspace [data-wm-open-store],#wmAccountBtn');if(!t||!page.contains(t))return;e.preventDefault();e.stopImmediatePropagation();
+  if(t.id==='wmAccountBtn')return go(tok()?'dash':'login');
+  go(t.dataset.wmSellView||'dash');},true);
+
+ // ---------- listing detail ----------
+ const view=document.createElement('dialog');view.className='wm-sell';view.setAttribute('aria-labelledby','wmViewTitle');page.appendChild(view);
+ view.addEventListener('click',e=>{if(e.target===view)view.close();const x=e.target.closest('[data-close]');if(x)view.close();const th=e.target.closest('[data-thumb]');if(th){$('.wm-view-main',view).src=th.src;}const rp=e.target.closest('[data-report]');if(rp)report(rp.dataset.report);});
+ async function report(id){if(!tok()){alert('İlan bildirmek için giriş yapmalısın.');return;}const reason=prompt('Bu ilanı neden bildiriyorsun? (en az 5 karakter)');if(!reason)return;try{await api('/report',{method:'POST',body:JSON.stringify({product_id:id,reason})});alert('Bildirimin alındı. Teşekkürler.');}catch(err){alert(err.message);}}
+ grid.addEventListener('click',async e=>{const b=e.target.closest('[data-wm-real]');if(!b)return;e.stopPropagation();const id=b.closest('.wm-product').dataset.real;
+  view.innerHTML='<div class="wm-sell-in"><p class="lead">Yükleniyor…</p></div>';view.showModal?view.showModal():view.setAttribute('open','');
+  try{const p=(await api('/products/'+id)).product;const imgs=(p.images||[]).map(idOk).filter(Boolean);
+   view.innerHTML='<div class="wm-sell-in"><button type="button" class="wm-sell-x" data-close aria-label="Kapat">✕</button><small style="color:#9aa4b0;font-weight:800;letter-spacing:.1em;font-size:12px">'+esc(CATLBL[p.category]||'')+'</small><h2 id="wmViewTitle" style="margin:6px 0 16px;padding-right:40px">'+esc(p.title)+'</h2>'+(imgs.length?'<div class="wm-view-gal"><img class="wm-view-main" alt="" src="'+esc(imgUrl(imgs[0]))+'">'+(imgs.length>1?'<div class="wm-view-thumbs">'+imgs.map(i=>'<img data-thumb alt="" src="'+esc(imgUrl(i))+'">').join('')+'</div>':'')+'</div>':'')+(p.features.length?'<h3>ÖZELLİKLER</h3><ul class="wm-view-feats">'+p.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<h3>AÇIKLAMA</h3><div class="wm-view-desc">'+esc(p.description)+'</div><div class="wm-view-seller"><b>Satıcı: '+esc(p.store_name)+'</b> ('+esc(p.seller)+')<br>Fiyat, ödeme ve teslimat için satıcıyla Discord üzerinden iletişime geç. WARTEX ödeme almaz ve ürünün sorumluluğunu üstlenmez; satın almadan önce satıcıyı kontrol et.</div><div class="wm-sell-row"><a class="wm-sell-btn" target="_blank" rel="noopener noreferrer" href="https://discord.com/users/'+esc(String(p.seller_id).replace(/\D/g,''))+'"><i class="fa-brands fa-discord"></i> Satıcıya Discord’dan ulaş</a><button type="button" class="wm-sell-btn danger" data-report="'+esc(p.id)+'">İlanı bildir</button></div></div>';
+  }catch(err){view.innerHTML='<div class="wm-sell-in"><div class="wm-sell-err">'+esc(err.message)+'</div></div>';}});
+
+ // ---------- start ----------
+ loadListings();
+ (async()=>{if(tok()){try{await loadMe();refreshAcct();}catch(_){}}
+  let flag='';try{flag=sessionStorage.getItem(AFTER)||'';sessionStorage.removeItem(AFTER);}catch(_){}
+  if(flag==='sell'&&tok()){const g=document.getElementById('wxGatewayMarket');if(g)g.click();setTimeout(()=>go('new'),500);}})();
 })();
 </script>
 
