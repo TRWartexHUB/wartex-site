@@ -3498,12 +3498,7 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 
             </a>
 
-            <a id="wartexDiscordLogin"
-               href="https://wartex-auth-apiyaz.mustimoruk11.workers.dev/api/auth/discord/start"
-               class="bg-white hover:bg-zinc-200 text-black px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center space-x-2">
-                <i class="fa-brands fa-discord"></i>
-                <span>Login with Discord</span>
-            </a>
+            <button id="wartexAuthOpen" type="button" class="bg-white hover:bg-zinc-200 text-black px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center space-x-2"><i class="fa-regular fa-user"></i><span>Giriş / Kayıt</span></button>
 
             <div id="wartexDiscordAccount" class="hidden relative">
                 <button id="wartexDiscordAccountButton" type="button" class="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/80 p-1.5 pr-3 hover:border-zinc-500 transition" aria-label="Discord hesabı">
@@ -11863,14 +11858,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
 <div id="wartexProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wartexProfileName">
  <section class="wartex-profile-card">
   <header class="wartex-profile-head">
-   <div class="wartex-profile-identity"><div class="wartex-profile-kicker">WARTEX HUB / HESAP</div><h2 id="wartexProfileName" class="wartex-profile-name">Discord kullanıcısı</h2><div id="wartexProfileDiscordId" class="wartex-profile-id">Discord ID: —</div></div>
+   <div class="wartex-profile-identity"><div class="wartex-profile-kicker">WARTEX HUB / HESAP</div><h2 id="wartexProfileName" class="wartex-profile-name">WARTEX kullanıcısı</h2><div id="wartexProfileDiscordId" class="wartex-profile-id">E-posta: —</div></div>
    <div class="wartex-profile-avatar-side"><img id="wartexProfileAvatar" class="wartex-profile-avatar" alt="Discord profil fotoğrafı" src=""><div id="wartexProfileLevel" class="wartex-profile-level">LEVEL 1</div></div>
    <button id="wartexProfileClose" class="wartex-profile-close" type="button" aria-label="Profili kapat"><i class="fa-solid fa-xmark"></i></button>
   </header>
   <div class="wartex-profile-body">
    <div class="wartex-profile-grid">
     <article class="wartex-profile-stat"><small><i class="fa-regular fa-clock mr-1"></i> Sitede geçirilen süre</small><strong id="wartexProfileTime">0 dakika</strong><p>Bu tarayıcıda WARTEX sitesi açık ve görünürken ölçülür.</p></article>
-    <article class="wartex-profile-stat"><small><i class="fa-brands fa-discord mr-1"></i> İlk giriş kaydı</small><strong id="wartexProfileJoined">—</strong><p>Şimdilik bu tarayıcıda hesabın ilk görüldüğü tarih.</p></article>
+    <article class="wartex-profile-stat"><small><i class="fa-regular fa-envelope mr-1"></i> Hesap kayıt tarihi</small><strong id="wartexProfileJoined">—</strong><p>Şimdilik bu tarayıcıda hesabın ilk görüldüğü tarih.</p></article>
     <article class="wartex-profile-stat"><small><i class="fa-solid fa-star mr-1"></i> Toplam XP</small><strong id="wartexProfileXP">0 XP</strong><div class="wartex-profile-xp"><span id="wartexProfileXPBar"></span></div><p id="wartexProfileXPNext">Sonraki seviyeye ilerleme</p></article>
     <article class="wartex-profile-stat"><small><i class="fa-solid fa-signal mr-1"></i> Son aktivite</small><strong id="wartexProfileLastActive">Şimdi</strong><p>Sayfada etkinlik olduğunda güncellenir.</p></article>
    </div>
@@ -11909,7 +11904,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
    <section id="wartexAdminLogin" class="wartex-admin-login">
     <div class="wartex-profile-kicker">EK GÜVENLİK DOĞRULAMASI</div><h3 class="text-xl font-black mt-2">Yönetici girişi</h3>
     <p class="hint">Yönetici hesabını doğrula. E-posta adresin bu ekranda gösterilmez.</p>
-    <form id="wartexAdminCredentialsForm"><label for="wartexAdminUsername">Kullanıcı adı</label><input id="wartexAdminUsername" name="username" autocomplete="username" required maxlength="120"><label for="wartexAdminPassword">Şifre</label><input id="wartexAdminPassword" name="password" type="password" autocomplete="current-password" required maxlength="300"><button id="wartexAdminCredentialsSubmit" type="submit">Giriş yap ve kod gönder</button></form>
+    <form id="wartexAdminCredentialsForm"><label for="wartexAdminEmail">Yönetici e-posta adresi</label><input id="wartexAdminEmail" name="email" type="email" autocomplete="username" required maxlength="254"><label for="wartexAdminUsername">Kullanıcı adı</label><input id="wartexAdminUsername" name="username" autocomplete="username" required maxlength="120"><label for="wartexAdminPassword">Şifre</label><input id="wartexAdminPassword" name="password" type="password" autocomplete="current-password" required maxlength="300"><button id="wartexAdminCredentialsSubmit" type="submit">Giriş yap ve kod gönder</button></form>
     <form id="wartexAdminOtpForm" class="hidden"><label for="wartexAdminOtp">E-posta doğrulama kodu</label><input id="wartexAdminOtp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button id="wartexAdminOtpSubmit" type="submit">Kodu doğrula</button><p class="hint">Kod 10 dakika geçerlidir. E-posta adresi gizli tutulur.</p></form>
     <div id="wartexAdminLoginMessage" class="wartex-admin-message hidden mt-3" role="status"></div>
    </section>
@@ -11923,7 +11918,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
    <div id="wartexAdminError" class="wartex-admin-message hidden mb-3" role="status"></div>
    <div class="wartex-admin-table-wrap">
     <table class="wartex-admin-table">
-     <thead><tr><th>Kullanıcı</th><th>Discord ID</th><th>Seviye</th><th>Aktif süre</th><th>Son görülme</th><th>İlk görülme</th></tr></thead>
+     <thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Seviye</th><th>Aktif süre</th><th>Son aktif</th><th>Kayıt tarihi</th></tr></thead>
      <tbody id="wartexAdminRows"><tr><td colspan="6" class="wartex-admin-muted">Henüz veri yüklenmedi.</td></tr></tbody>
     </table>
    </div>
@@ -11967,12 +11962,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
    </div>
   </div>
  </section>
-</div>
-
+<style id="wartex-email-auth-style">
+#wartexAuthModal{position:fixed;inset:0;z-index:10040;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.86);backdrop-filter:blur(12px)}#wartexAuthModal.is-open{display:flex}
+.wartex-auth-card{width:min(470px,100%);max-height:92vh;overflow:auto;background:#09090b;color:#f4f4f5;border:1px solid #38383e;border-radius:20px;box-shadow:0 30px 100px #000c;padding:22px}
+.wartex-auth-card input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #38383e;background:#141417;color:#fff;outline:none}.wartex-auth-card input:focus{border-color:#aeb8c4}.wartex-auth-card label{display:block;margin:12px 0 0;color:#b7b7c0;font-size:12px}
+.wartex-auth-submit{width:100%;margin-top:16px;padding:12px;border-radius:10px;background:#e4e7eb;color:#111;font-weight:900}.wartex-auth-tabs{display:flex;gap:7px;margin:18px 0}.wartex-auth-tabs button,.wartex-auth-link{border:1px solid #35353b;background:#141417;color:#c8c8d0;border-radius:9px;padding:9px 12px;font-size:12px}.wartex-auth-tabs button.active{background:#dce1e7;color:#111;border-color:#dce1e7;font-weight:800}.wartex-auth-message{margin-top:12px;padding:10px;border:1px solid #48484f;border-radius:9px;color:#d6d6dd;font-size:12px;white-space:pre-wrap}
+</style>
+<div id="wartexAuthModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wartexAuthTitle"><section class="wartex-auth-card">
+<div class="flex items-start justify-between gap-4"><div><div class="wartex-profile-kicker">WARTEX HUB / HESAP SİSTEMİ</div><h2 id="wartexAuthTitle" class="text-2xl font-black mt-2">Hesabına giriş yap</h2><p class="text-xs text-zinc-500 mt-1">E-posta doğrulamalı güvenli hesap sistemi</p></div><button id="wartexAuthClose" type="button" class="wartex-profile-close" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="wartex-auth-tabs"><button type="button" data-auth-view="login" class="active">Giriş yap</button><button type="button" data-auth-view="register">Kayıt ol</button></div>
+<form id="wartexAuthLoginForm" data-auth-panel="login"><label>E-posta veya kullanıcı adı<input name="identifier" autocomplete="username" required maxlength="254" placeholder="E-posta / kullanıcı adı"></label><label>Şifre<input name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Şifren"></label><button class="wartex-auth-submit" type="submit">Giriş yap</button><button class="wartex-auth-link mt-3 w-full" type="button" data-auth-view="forgot">Şifremi unuttum</button></form>
+<form id="wartexAuthRegisterForm" data-auth-panel="register" hidden><label>Kullanıcı adı<input name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="Kullanıcı adın"></label><label>E-posta<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ornek@mail.com"></label><label>Şifre<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="En az 10 karakter"></label><button class="wartex-auth-submit" type="submit">Hesap oluştur ve kod gönder</button></form>
+<form id="wartexAuthVerifyForm" data-auth-panel="verify" hidden><p class="text-sm text-zinc-300">E-posta adresine gönderilen 6 haneli doğrulama kodunu gir.</p><label>E-posta<input name="email" type="email" required readonly></label><label>Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000"></label><button class="wartex-auth-submit" type="submit">E-postayı doğrula</button></form>
+<form id="wartexAuthForgotForm" data-auth-panel="forgot" hidden><p class="text-sm text-zinc-300">Şifre sıfırlama kodunu e-posta adresine gönderelim.</p><label>E-posta<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ornek@mail.com"></label><button class="wartex-auth-submit" type="submit">Sıfırlama kodu gönder</button></form>
+<form id="wartexAuthResetForm" data-auth-panel="reset" hidden><label>E-posta<input name="email" type="email" required readonly></label><label>6 haneli kod<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><label>Yeni şifre<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="En az 10 karakter"></label><button class="wartex-auth-submit" type="submit">Yeni şifreyi kaydet</button></form>
+<div id="wartexAuthMessage" class="wartex-auth-message" role="status" hidden></div><div class="mt-5 border-t border-zinc-800 pt-4 text-center"><button id="wartexAuthAdminOpen" type="button" class="wartex-auth-link w-full"><i class="fa-solid fa-shield-halved mr-2"></i>Yönetici girişi</button><p class="text-[10px] text-zinc-600 mt-3">WARTEX hesabın için şifreni kimseyle paylaşma.</p></div></section></div>
 <script>
 (() => {
   const API = "https://wartex-auth-apiyaz.mustimoruk11.workers.dev";
-  const login = document.getElementById("wartexDiscordLogin");
+  const login = document.getElementById("wartexAuthOpen");
   const account = document.getElementById("wartexDiscordAccount");
   const avatar = document.getElementById("wartexDiscordAvatar");
   const name = document.getElementById("wartexDiscordName");
@@ -11981,13 +11989,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   const logout = document.getElementById("wartexDiscordLogout");
   if (!login || !account || !avatar || !name) return;
 
-  const tokenKey = "wartex_discord_session";
+  const tokenKey = "wartex_email_session";
   const accountsKey = "wartex_discord_accounts";
   const statsPrefix = "wartex_profile_stats_";
   const token = () => sessionStorage.getItem(tokenKey);
   let currentUser = null;
   let activeTick = null;
-  let adminCheckDone = false;
+  let adminCheckDone = true;
   let adminRefreshTimer = null;
   let serverPingTimer = null;
 
@@ -12008,13 +12016,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   const saveAccount = (user, sessionToken) => {
     if (!user || !user.id || !sessionToken) return;
     const list = readAccounts().filter(x => x && x.id !== user.id);
-    list.push({ id: user.id, name: user.global_name || user.username || "Discord hesabı", username: user.username || "", avatar: user.avatar || null, token: sessionToken });
+    list.push({ id:user.id, name:user.username || "WARTEX hesabı", username:user.username || "", email:user.email || "", token:sessionToken });
     writeAccounts(list);
   };
-  function avatarUrl(user, size = 96) {
-    return user && user.avatar
-      ? "https://cdn.discordapp.com/avatars/" + encodeURIComponent(user.id) + "/" + encodeURIComponent(user.avatar) + (user.avatar.startsWith("a_") ? ".gif" : ".png") + "?size=" + size
-      : "https://cdn.discordapp.com/embed/avatars/0.png";
+  function avatarUrl(user) {
+    const initial = String(user?.username || user?.email || "W").trim().charAt(0).toUpperCase() || "W";
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="#202329"/><text x="48" y="61" text-anchor="middle" font-family="Arial" font-size="42" font-weight="700" fill="#e2e6eb">' + initial.replace(/[&<>]/g,"") + '</text></svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   function showLogin() {
     account.classList.add("hidden");
@@ -12023,16 +12031,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   function showUser(user) {
     if (!user || !user.id) { showLogin(); return; }
     currentUser = user;
-    const src = avatarUrl(user);
-    avatar.onerror = () => { avatar.onerror = null; avatar.src = "https://cdn.discordapp.com/embed/avatars/0.png"; };
-    avatar.src = src;
-    name.textContent = user.global_name || user.username || "Discord hesabı";
-    const menuAvatar = document.getElementById("wartexMenuAvatar");
-    if (menuAvatar) menuAvatar.src = src;
-    const menuName = document.getElementById("wartexMenuName");
-    if (menuName) menuName.textContent = user.global_name || user.username || "Discord hesabı";
-    const menuId = document.getElementById("wartexMenuDiscordId");
-    if (menuId) menuId.textContent = "Discord ID: " + user.id;
+    const src = avatarUrl(user); avatar.onerror = null; avatar.src = src;
+    name.textContent = user.username || "WARTEX hesabı";
+    const menuAvatar = document.getElementById("wartexMenuAvatar"); if (menuAvatar) menuAvatar.src = src;
+    const menuName = document.getElementById("wartexMenuName"); if (menuName) menuName.textContent = user.username || "WARTEX hesabı";
+    const menuId = document.getElementById("wartexMenuDiscordId"); if (menuId) menuId.textContent = user.email || "";
     login.classList.add("hidden");
     account.classList.remove("hidden");
     profileStats(user.id);
@@ -12040,12 +12043,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     if (document.getElementById("wartexProfileModal")?.classList.contains("is-open")) renderProfile();
     checkAdminAccess();
     sendActivityPing();
-  }
-  function clearCallbackParams() {
-    const clean = new URL(window.location.href);
-    clean.searchParams.delete("discord_code");
-    clean.searchParams.delete("discord_error");
-    window.history.replaceState({}, document.title, clean.pathname + clean.search + clean.hash);
   }
   function renderAccountList() {
     const listEl = document.getElementById("wartexAccountList");
@@ -12059,7 +12056,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
       button.type = "button";
       button.className = "wartex-account-choice";
       const img = document.createElement("img");
-      img.src = item.avatar ? "https://cdn.discordapp.com/avatars/" + encodeURIComponent(item.id) + "/" + encodeURIComponent(item.avatar) + ".png?size=64" : "https://cdn.discordapp.com/embed/avatars/0.png";
+      img.src = avatarUrl(item);
       img.alt = "";
       const label = document.createElement("span");
       label.textContent = item.name || item.username || item.id;
@@ -12075,49 +12072,34 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     });
   }
   async function loadProfile() {
-    const saved = token();
-    if (!saved) { showLogin(); return; }
+    const saved = token(); if (!saved) { showLogin(); return; }
     try {
       const response = await fetch(API + "/api/auth/me", { headers: { "Authorization": "Bearer " + saved }, cache: "no-store" });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.user || !data.user.id) {
-        sessionStorage.removeItem(tokenKey);
-        showLogin();
-        console.error("WARTEX Discord profil hatası:", data.error || response.status);
-        return;
-      }
-      saveAccount(data.user, saved);
-      showUser(data.user);
-    } catch (error) {
-      console.error("WARTEX Discord profili yüklenemedi:", error);
-      showLogin();
-    }
+      if (!response.ok || !data.user || !data.user.id) { sessionStorage.removeItem(tokenKey); showLogin(); console.error("WARTEX profil hatası:", data.error || response.status); return; }
+      saveAccount(data.user, saved); showUser(data.user);
+    } catch (error) { console.error("WARTEX profili yüklenemedi:", error); showLogin(); }
   }
-  async function exchangeCallbackCode() {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get("discord_code");
-    if (!code) return false;
-    clearCallbackParams();
-    try {
-      const response = await fetch(API + "/api/auth/discord/exchange", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.token || !data.user) {
-        console.error("WARTEX Discord girişi başarısız:", data.error || response.status);
-        showLogin();
-        return false;
-      }
-      sessionStorage.setItem(tokenKey, data.token);
-      saveAccount(data.user, data.token);
-      showUser(data.user);
-      return true;
-    } catch (error) {
-      console.error("WARTEX Discord girişi başarısız:", error);
-      showLogin();
-      return false;
-    }
-  }
+
+  const authModal=document.getElementById("wartexAuthModal"),authMessage=document.getElementById("wartexAuthMessage"),authPanels=[...document.querySelectorAll("[data-auth-panel]")];
+  function authSetMessage(message){authMessage.textContent=message||"";authMessage.hidden=!message;}
+  function authSetView(view){authPanels.forEach(p=>p.hidden=p.dataset.authPanel!==view);document.querySelectorAll("[data-auth-view]").forEach(b=>b.classList.toggle("active",b.dataset.authView===view));const titles={login:"Hesabına giriş yap",register:"WARTEX hesabı oluştur",verify:"E-posta adresini doğrula",forgot:"Şifreni sıfırla",reset:"Yeni şifre belirle"};document.getElementById("wartexAuthTitle").textContent=titles[view]||titles.login;authSetMessage("");}
+  function authOpen(view="login"){authSetView(view);authModal.classList.add("is-open");authModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+  function authClose(){authModal.classList.remove("is-open");authModal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+  window.wartexOpenAuth=authOpen;
+  async function authPost(path,body){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"İşlem tamamlanamadı.");return d;}
+  const authValues=form=>Object.fromEntries(new FormData(form).entries());
+  function finishUserLogin(data){if(!data?.token||!data?.user)throw new Error("Sunucudan geçerli oturum bilgisi alınamadı.");sessionStorage.setItem(tokenKey,data.token);saveAccount(data.user,data.token);showUser(data.user);authClose();window.dispatchEvent(new Event("wartex:auth-changed"));}
+  document.getElementById("wartexAuthOpen")?.addEventListener("click",()=>authOpen("login"));document.getElementById("wartexAuthClose")?.addEventListener("click",authClose);
+  authModal?.addEventListener("click",e=>{if(e.target===authModal)authClose();});document.querySelectorAll("[data-auth-view]").forEach(b=>b.addEventListener("click",()=>authSetView(b.dataset.authView)));
+  document.getElementById("wartexAuthAdminOpen")?.addEventListener("click",()=>{authClose();openAdminPanel();});
+  document.getElementById("wartexAuthLoginForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('[type="submit"]');b.disabled=true;b.textContent="Giriş yapılıyor…";try{finishUserLogin(await authPost("/api/auth/login",authValues(e.currentTarget)));}catch(err){authSetMessage(err.message);}finally{b.disabled=false;b.textContent="Giriş yap";}});
+  document.getElementById("wartexAuthRegisterForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('[type="submit"]'),v=authValues(e.currentTarget);b.disabled=true;b.textContent="Kod gönderiliyor…";try{const d=await authPost("/api/auth/register",v);document.querySelector('#wartexAuthVerifyForm [name="email"]').value=v.email;authSetView("verify");authSetMessage(d.message||"Doğrulama kodu e-posta adresine gönderildi.");}catch(err){authSetMessage(err.message);}finally{b.disabled=false;b.textContent="Hesap oluştur ve kod gönder";}});
+  document.getElementById("wartexAuthVerifyForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('[type="submit"]');b.disabled=true;b.textContent="Doğrulanıyor…";try{finishUserLogin(await authPost("/api/auth/verify-email",authValues(e.currentTarget)));}catch(err){authSetMessage(err.message);}finally{b.disabled=false;b.textContent="E-postayı doğrula";}});
+  document.getElementById("wartexAuthForgotForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('[type="submit"]'),v=authValues(e.currentTarget);b.disabled=true;b.textContent="Gönderiliyor…";try{const d=await authPost("/api/auth/forgot-password",v);document.querySelector('#wartexAuthResetForm [name="email"]').value=v.email;authSetView("reset");authSetMessage(d.message||"Adres kayıtlıysa sıfırlama kodu gönderildi.");}catch(err){authSetMessage(err.message);}finally{b.disabled=false;b.textContent="Sıfırlama kodu gönder";}});
+  document.getElementById("wartexAuthResetForm")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector('[type="submit"]'),v=authValues(e.currentTarget);b.disabled=true;b.textContent="Kaydediliyor…";try{const d=await authPost("/api/auth/reset-password",v);document.querySelector('#wartexAuthLoginForm [name="identifier"]').value=v.email;document.querySelector('#wartexAuthLoginForm [name="password"]').value="";authSetView("login");authSetMessage(d.message||"Şifren güncellendi. Yeniden giriş yapabilirsin.");}catch(err){authSetMessage(err.message);}finally{b.disabled=false;b.textContent="Yeni şifreyi kaydet";}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&authModal?.classList.contains("is-open"))authClose();});
+
   function formatDuration(seconds) {
     seconds = Math.max(0, Math.floor(seconds || 0));
     const hours = Math.floor(seconds / 3600), minutes = Math.floor((seconds % 3600) / 60);
@@ -12134,12 +12116,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     if (!currentUser) return;
     const stats = profileStats(currentUser.id);
     const lvl = levelFromXP(stats.xp || 0);
-    document.getElementById("wartexProfileName").textContent = currentUser.global_name || currentUser.username || "Discord kullanıcısı";
-    document.getElementById("wartexProfileDiscordId").textContent = "Discord ID: " + currentUser.id;
-    document.getElementById("wartexProfileAvatar").src = avatarUrl(currentUser, 256);
+    document.getElementById("wartexProfileName").textContent = currentUser.username || "WARTEX kullanıcısı";
+    document.getElementById("wartexProfileDiscordId").textContent = "E-posta: " + (currentUser.email || "—");
+    document.getElementById("wartexProfileAvatar").src = avatarUrl(currentUser);
     document.getElementById("wartexProfileLevel").textContent = "LEVEL " + lvl.level;
     document.getElementById("wartexProfileTime").textContent = formatDuration(stats.activeSeconds);
-    document.getElementById("wartexProfileJoined").textContent = new Date(stats.joinedAt).toLocaleDateString("tr-TR", { day:"2-digit", month:"short", year:"numeric" });
+    document.getElementById("wartexProfileJoined").textContent = new Date(Number(currentUser.createdAt || stats.joinedAt)).toLocaleDateString("tr-TR", { day:"2-digit", month:"short", year:"numeric" });
     document.getElementById("wartexProfileXP").textContent = (stats.xp || 0) + " XP";
     document.getElementById("wartexProfileXPBar").style.width = Math.min(100, (lvl.into / lvl.needed) * 100) + "%";
     document.getElementById("wartexProfileXPNext").textContent = (lvl.needed - lvl.into) + " XP sonra Level " + (lvl.level + 1);
@@ -12182,11 +12164,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   document.getElementById("wartexProfileModal")?.addEventListener("click", event => { if (event.target.id === "wartexProfileModal") closeProfile(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeProfile(); });
   document.getElementById("wartexSwitchAccount")?.addEventListener("click", () => document.getElementById("wartexAccountList")?.classList.toggle("hidden"));
-  document.getElementById("wartexAddAccount")?.addEventListener("click", () => {
-    if (token() && currentUser) saveAccount(currentUser, token());
-    menu?.classList.add("hidden");
-    window.location.href = API + "/api/auth/discord/start";
-  });
+  document.getElementById("wartexAddAccount")?.addEventListener("click", () => { if (token() && currentUser) saveAccount(currentUser, token()); menu?.classList.add("hidden"); authOpen("login"); });
   logout?.addEventListener("click", async () => {
     const saved = token();
     sessionStorage.removeItem(tokenKey);
@@ -12228,10 +12206,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     const hours = Math.floor(minutes / 60);
     return hours ? hours + " sa " + (minutes % 60) + " dk" : minutes + " dk";
   }
-  async function checkAdminAccess() {
-    adminCheckDone = Boolean(currentUser && token());
-    adminOpenButton?.classList.toggle("hidden", !adminCheckDone);
-  }
+  async function checkAdminAccess() { adminCheckDone = true; adminOpenButton?.classList.remove("hidden"); }
   async function sendActivityPing() {
     if (!currentUser || !token() || document.hidden) return;
     try {
@@ -12246,7 +12221,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
     }
   }
   async function loadAdminUsers() {
-    if (!currentUser || !token()) return;
+    if (!adminToken) return;
     if (adminToken && !adminSessionIsValid()) {
       clearSavedAdminSession();
       adminToken = null;
@@ -12256,21 +12231,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
       showAdminLoginMessage("Yönetici oturumunun 30 dakikalık süresi doldu. Yeniden giriş yap.");
       return;
     }
-    const savedToken = token();
     adminStatus.textContent = "Sunucudan kullanıcılar yükleniyor…";
     adminError.classList.add("hidden");
     adminRows.innerHTML = '<tr><td colspan="6" class="wartex-admin-muted">Yükleniyor…</td></tr>';
     try {
       const response = await fetch(API + "/api/admin/users", {
-        headers:{ "Authorization":"Bearer " + savedToken, "X-Admin-Token": adminToken || "" },
+        headers:{ "X-Admin-Token": adminToken || "" },
         cache:"no-store"
       });
       const data = await response.json().catch(() => ({}));
-      if (response.status === 401) throw new Error("Oturumun sona ermiş. Discord ile tekrar giriş yap.");
-      if (response.status === 403) {
-        adminOpenButton?.classList.add("hidden");
-        throw new Error("Bu Discord hesabının yönetici erişimi yok.");
-      }
+      if (response.status === 401 || response.status === 403) { clearSavedAdminSession(); adminToken = null; throw new Error("Yönetici oturumu geçersiz veya süresi dolmuş. Yeniden giriş yap."); }
       if (!response.ok || !Array.isArray(data.users)) throw new Error(data.error || "Kullanıcı listesi alınamadı. Worker API güncellendi mi?");
       const users = data.users;
       const now = Date.now();
@@ -12287,13 +12257,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
       } else {
         for (const user of users) {
           const tr = document.createElement("tr");
-          const label = user.global_name || user.username || "Discord kullanıcısı";
-          const image = user.avatar && user.discord_id
-            ? "https://cdn.discordapp.com/avatars/" + encodeURIComponent(user.discord_id) + "/" + encodeURIComponent(user.avatar) + (String(user.avatar).startsWith("a_") ? ".gif" : ".png") + "?size=64"
-            : "https://cdn.discordapp.com/embed/avatars/0.png";
-          const cells = [
-            '<div class="wartex-admin-user"><img src="' + escapeHtml(image) + '" alt=""><span>' + escapeHtml(label) + '</span></div>',
-            escapeHtml(user.discord_id),
+          const label = user.username || "WARTEX kullanıcısı";
+          const cells = [ '<div class="wartex-admin-user"><span>' + escapeHtml(label) + '</span></div>', escapeHtml(user.email),
             "Level " + escapeHtml(user.level ?? 1),
             durationLabel(user.total_active_ms),
             dateLabel(user.last_seen),
@@ -12315,8 +12280,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
       adminStatus.textContent = "Bağlantı hatası";
     }
   }
-  function openAdminPanel() {
-    if (!currentUser || !adminCheckDone) return;
+  function openAdminPanel() { if (!adminCheckDone) return;
     resetAdminLogin();
     adminModal.classList.add("is-open");
     adminModal.setAttribute("aria-hidden", "false");
@@ -12344,10 +12308,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   }
   adminCredentialsForm?.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!currentUser || !token()) { showAdminLoginMessage("Önce Discord hesabınla giriş yap."); return; }
     const button=document.getElementById("wartexAdminCredentialsSubmit"); button.disabled=true; button.textContent="Kontrol ediliyor…";
     try {
-      const response=await fetch(API+"/api/admin/login",{method:"POST",headers:{"Authorization":"Bearer "+token(),"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("wartexAdminUsername").value,password:document.getElementById("wartexAdminPassword").value}),cache:"no-store"});
+      const response=await fetch(API+"/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("wartexAdminEmail").value,username:document.getElementById("wartexAdminUsername").value,password:document.getElementById("wartexAdminPassword").value}),cache:"no-store"});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||!data.challengeId) throw new Error(data.error||"Yönetici girişi başarısız.");
       adminChallengeId=data.challengeId; adminCredentialsForm.classList.add("hidden"); adminOtpForm.classList.remove("hidden"); document.getElementById("wartexAdminOtp").focus(); showAdminLoginMessage("Kod gönderme isteği kabul edildi. E-postana gelen 6 haneli kodu gir.");
@@ -12356,10 +12319,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   });
   adminOtpForm?.addEventListener("submit", async event => {
     event.preventDefault();
-    if(!adminChallengeId||!token()){showAdminLoginMessage("Giriş isteği sona erdi. Yeniden dene.");return;}
+    if(!adminChallengeId){showAdminLoginMessage("Giriş isteği sona erdi. Yeniden dene.");return;}
     const button=document.getElementById("wartexAdminOtpSubmit"); button.disabled=true; button.textContent="Doğrulanıyor…";
     try {
-      const response=await fetch(API+"/api/admin/verify",{method:"POST",headers:{"Authorization":"Bearer "+token(),"Content-Type":"application/json"},body:JSON.stringify({challengeId:adminChallengeId,code:document.getElementById("wartexAdminOtp").value.trim()}),cache:"no-store"});
+      const response=await fetch(API+"/api/admin/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({challengeId:adminChallengeId,code:document.getElementById("wartexAdminOtp").value.trim()}),cache:"no-store"});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||!data.adminToken) throw new Error(data.error||"Kod doğrulanamadı.");
       adminToken=data.adminToken; sessionStorage.setItem(adminSessionKey, adminToken); sessionStorage.setItem(adminSessionExpiryKey, String(Date.now() + 30 * 60 * 1000)); adminChallengeId=null; adminLogin.classList.add("hidden"); adminDashboard.classList.remove("hidden");
@@ -12370,10 +12333,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   });
 
   // MARKET + NEXUS: only reachable after the existing MFA admin session is established.
-  const wxContentHeaders = () => ({ "Authorization":"Bearer "+token(), "X-Admin-Token":adminToken||"", "Content-Type":"application/json" });
+  const wxContentHeaders = () => ({ "X-Admin-Token":adminToken||"", "Content-Type":"application/json" });
   const wxContentMessage = message => { const el=document.getElementById("wxAdminContentMessage"); if(el) el.textContent=message||""; };
   const wxContentRequest = async (path, options={}) => {
-    if(!adminToken || !adminSessionIsValid() || !currentUser || !token()) throw new Error("Yönetici oturumu geçerli değil. Yeniden giriş yap.");
+    if(!adminToken || !adminSessionIsValid()) throw new Error("Yönetici oturumu geçerli değil. Yeniden giriş yap.");
     const response=await fetch(API+path,{...options,headers:{...wxContentHeaders(),...(options.headers||{})},cache:"no-store"});
     const data=await response.json().catch(()=>({}));
     if(!response.ok) throw new Error(data.error||"İşlem başarısız. Worker içerik API'si kurulu mu?");
@@ -12422,7 +12385,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWartexP
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sendActivityPing(); });
 
   activeTick = window.setInterval(recordActiveTime, 1000);
-  (async () => { const exchanged = await exchangeCallbackCode(); if (!exchanged) await loadProfile(); })();
+  (async () => { await loadProfile(); })();
 })();
 </script>
 
@@ -14143,7 +14106,7 @@ dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-
 <script id="wx-market-seller">
 (function(){
  const page=document.getElementById('wxMarketWorkspace');if(!page)return;
- const MARKET_API='https://wartex-market-api.mustimoruk11.workers.dev',AUTH_API='https://wartex-auth-apiyaz.mustimoruk11.workers.dev',TOKEN_KEY='wartex_discord_session',AFTER='wx_after_login';
+ const MARKET_API='https://wartex-market-api.mustimoruk11.workers.dev',AUTH_API='https://wartex-auth-apiyaz.mustimoruk11.workers.dev',TOKEN_KEY='wartex_email_session',AFTER='wx_after_login';
  const $=(s,r=page)=>r.querySelector(s),$$=(s,r=page)=>[...r.querySelectorAll(s)];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const idOk=s=>/^[\w-]{8,64}$/.test(s)?s:'';
@@ -14189,7 +14152,7 @@ dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-
  async function loadMe(){if(!tok()){me=null;return null;}try{me=await api('/me');}catch(e){me=null;if(e.status===401){try{sessionStorage.removeItem(TOKEN_KEY);}catch(_){}}else throw e;}return me;}
  function refreshAcct(){if(!acct)return;const n=me&&me.user?(me.user.name||'Hesabım'):'';acct.innerHTML=n?'<i class="fa-regular fa-user"></i> <span class="wm-acct-name">'+esc(n)+'</span>':'<i class="fa-regular fa-user"></i> Giriş / Kayıt';}
 
- function viewLogin(){shell('<h2 id="wmSellTitle">Satıcı olmak için giriş yap</h2><p class="lead">WARTEX Market’te mağaza açmak ücretsizdir. Discord hesabınla giriş yap, mağaza adını belirle ve ilanlarını ekle.</p>'+RULES+'<div class="wm-sell-row"><button type="button" class="wm-sell-btn" data-login><i class="fa-brands fa-discord"></i> Discord ile giriş yap</button><button type="button" class="wm-sell-btn ghost" data-close>Vazgeç</button></div>');}
+ function viewLogin(){shell('<h2 id="wmSellTitle">Satıcı olmak için giriş yap</h2><p class="lead">WARTEX Market’te mağaza açmak ücretsizdir. E-posta hesabınla giriş yap, mağaza adını belirle ve ilanlarını ekle.</p>'+RULES+'<div class="wm-sell-row"><button type="button" class="wm-sell-btn" data-login><i class="fa-regular fa-user"></i> E-posta ile giriş yap</button><button type="button" class="wm-sell-btn ghost" data-close>Vazgeç</button></div>');}
  function viewStore(){const s=me.store;shell('<h2 id="wmSellTitle">'+(s?'Mağazayı düzenle':'Mağazanı oluştur')+'</h2><p class="lead">Mağaza adın ilanlarında alıcıların göreceği satıcı adıdır.</p><form data-form="store" novalidate><label>Mağaza adı<input type="text" name="name" maxlength="40" required value="'+esc(s?s.name:'')+'" placeholder="Örn. Ali Yazılım"></label><label>Kısa tanıtım (isteğe bağlı)<textarea name="description" maxlength="300" style="min-height:80px" placeholder="Ne sattığını kısaca anlat">'+esc(s?s.description:'')+'</textarea></label><div class="wm-sell-err" hidden></div>'+RULES+'<div class="wm-sell-row"><button class="wm-sell-btn" type="submit">'+(s?'Kaydet':'Mağazayı aç')+'</button><button type="button" class="wm-sell-btn ghost" data-view="dash">Vazgeç</button></div></form>');}
  function viewDash(){const s=me.store;if(!s)return viewStore();
   shell('<h2 id="wmSellTitle">Mağazam</h2><div class="wm-sell-store"><span>'+esc(s.name.slice(0,1).toUpperCase())+'</span><div><b>'+esc(s.name)+'</b><small>'+esc(me.user.name)+' · '+me.products.length+' ilan</small></div><button type="button" class="wm-sell-btn ghost" style="margin-left:auto" data-view="store">Düzenle</button></div><div class="wm-sell-row" style="margin-top:14px"><button type="button" class="wm-sell-btn" data-view="product">+ Yeni ilan ekle</button></div><h3>İLANLARIM</h3>'+(me.products.length?me.products.map(p=>'<div class="wm-sell-item">'+(p.images[0]?'<img alt="" src="'+esc(imgUrl(p.images[0]))+'">':'<i class="ph fa-solid '+(ICON[p.category]||'fa-box')+'"></i>')+'<div><b>'+esc(p.title)+'</b><small>'+esc(CAT[p.category]||'')+'</small></div><button type="button" data-edit="'+esc(p.id)+'">Düzenle</button><button type="button" class="danger" data-del="'+esc(p.id)+'">Sil</button></div>').join(''):'<p class="lead">Henüz ilanın yok. “Yeni ilan ekle” ile başla.</p>')+'<div class="wm-sell-row"><button type="button" class="wm-sell-btn ghost" data-logout>Çıkış yap</button></div>');}
@@ -14203,7 +14166,7 @@ dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-
  async function go(view,arg){try{if(!tok()){viewLogin();open();return;}await loadMe();refreshAcct();if(!me){viewLogin();open();return;}if(view==='dash')viewDash();else if(view==='store')viewStore();else if(view==='product')viewProduct(arg);else if(view==='new')(me.store?viewProduct():viewStore());}catch(e){shell('<h2 id="wmSellTitle">Bir sorun oluştu</h2><div class="wm-sell-err">'+esc(e.message)+'</div><div class="wm-sell-row"><button type="button" class="wm-sell-btn ghost" data-close>Kapat</button></div>');}open();}
  dlg.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.hasAttribute('data-close'))return close();
-  if(t.hasAttribute('data-login')){try{sessionStorage.setItem(AFTER,'sell');}catch(_){}location.href=AUTH_API+'/api/auth/discord/start';return;}
+  if(t.hasAttribute('data-login')){try{sessionStorage.setItem(AFTER,'sell');}catch(_){}if(window.wartexOpenAuth)window.wartexOpenAuth('login');else alert('Giriş penceresi yüklenemedi.');return;}
   if(t.dataset.view){if(t.dataset.view==='product')return go('product');return go(t.dataset.view);}
   if(t.hasAttribute('data-edit'))return go('product',t.dataset.edit);
   if(t.hasAttribute('data-pick')){$('[data-file]',dlg).click();return;}
@@ -14222,6 +14185,7 @@ dialog.wm-sell button{background-color:transparent;font-family:inherit}.wm-sell-
   }catch(err){showErr(err.message);btn.disabled=false;}});
 
  // ---------- buttons ----------
+ window.addEventListener('wartex:auth-changed',async()=>{try{await loadMe();refreshAcct();if(me&&sessionStorage.getItem(AFTER)==='sell'){sessionStorage.removeItem(AFTER);await go('dash');}}catch(err){console.warn('Market hesabı yenilenemedi:',err);}});
  document.addEventListener('click',e=>{const t=e.target.closest('#wxMarketWorkspace [data-wm-open-store],#wmAccountBtn');if(!t||!page.contains(t))return;e.preventDefault();e.stopImmediatePropagation();
   if(t.id==='wmAccountBtn')return go(tok()?'dash':'login');
   go(t.dataset.wmSellView||'dash');},true);
