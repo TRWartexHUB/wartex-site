@@ -3572,11 +3572,6 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
             <span>WARTEX Executor</span>
 
         </button>
-        <button type="button" onclick="openModal('wartexSecurityModal')"
-                class="wartex-nav-button" style="border:1px solid rgba(148,163,184,.28);background:linear-gradient(135deg,rgba(71,85,105,.22),rgba(15,17,21,.9));color:#dce3eb">
-            <i class="fa-solid fa-shield-halved" style="color:#a9c5b7"></i>
-            <span>WARTEX SECURITY</span>
-        </button>
 
         <button type="button" onclick="openModal('spooferCatalogModal')"
                 class="wartex-nav-button wartex-catalog-nav">
@@ -3617,6 +3612,12 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
             <i class="fa-solid fa-credit-card text-[10px]"></i>
             <span>Payment Process</span>
 
+        </button>
+
+        <button type="button" onclick="openModal('wartexSecurityModal')"
+                class="wartex-nav-button" style="border:1px solid rgba(148,163,184,.28);background:linear-gradient(135deg,rgba(71,85,105,.22),rgba(15,17,21,.9));color:#dce3eb">
+            <i class="fa-solid fa-shield-halved" style="color:#a9c5b7"></i>
+            <span>WARTEX SECURITY</span>
         </button>
 
     </div>
@@ -4161,7 +4162,7 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 
             <div>
 
-                <strong>WARTEX SECURITY</strong>
+                <strong>RESOURCE REVIEW</strong>
 
                 <span>
                     Resources are regularly reviewed and monitored.
@@ -13986,6 +13987,86 @@ dialog.wm-detail::backdrop{background:rgba(0,0,0,.7)}
     </div>
   </div>
 </div>
+
+<style id="wx-services-pro">
+/* Nexus hizmet kataloğu: okunur yazı ölçeği, süreç şeridi, ayrıntı penceresinde hizmete özel örnek görseller */
+#wxNexusWorkspace .wx-service-intro h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.01em}
+#wxNexusWorkspace .wx-service-intro p{font-size:14px;line-height:1.75;max-width:720px}
+#wxNexusWorkspace .wx-service-card{min-height:0;padding:22px;border-radius:16px;background:linear-gradient(160deg,#171c24,#10141a)}
+#wxNexusWorkspace .wx-service-card:hover{border-color:#b94a5b}
+#wxNexusWorkspace .wx-service-card h3{font-size:17px}
+#wxNexusWorkspace .wx-service-card p{font-size:13px;line-height:1.7}
+#wxNexusWorkspace .wx-service-card ul{font-size:12.5px;gap:8px}
+#wxNexusWorkspace .wx-service-price{font-size:12px}
+#wxNexusWorkspace .wx-service-cta{font-size:12px;padding:10px 14px;border-radius:10px}
+#wxNexusWorkspace .wx-service-bundle p{font-size:13.5px;line-height:1.75}
+#wxNexusWorkspace .wx-service-note{font-size:12.5px;line-height:1.7}
+.wx-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 4px;padding:0;list-style:none;counter-reset:wxf}
+.wx-flow li{position:relative;counter-increment:wxf;padding:16px 16px 16px 54px;border:1px solid #29313d;border-radius:14px;background:#10141a}
+.wx-flow li::before{content:counter(wxf);position:absolute;left:14px;top:15px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#2a1419;border:1px solid #8b2635;color:#e0909c;font-weight:900;font-size:13px}
+.wx-flow b{display:block;color:#eef2f7;font-size:13px}
+.wx-flow span{display:block;margin-top:3px;color:#97a3b3;font-size:12px;line-height:1.5}
+@media(max-width:820px){.wx-flow{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.wx-flow{grid-template-columns:1fr}}
+
+/* ayrıntı penceresi */
+.wx-detail-content h3{font-size:13px}
+.wx-detail-content li{font-size:14px}
+.wx-detail-note{font-size:13px}
+.wx-ref{width:min(100%,500px);margin:0 auto;border:1px solid #2f3846;border-radius:20px;background:linear-gradient(160deg,#171d27,#0e1218);box-shadow:0 26px 70px #000a;overflow:hidden;color:#dfe6ef}
+.wx-ref-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #263040;background:#121821}
+.wx-ref-head i{width:9px;height:9px;border-radius:50%;background:#3a4452}
+.wx-ref-head b{margin-left:6px;font-size:13px;letter-spacing:.04em}
+.wx-ref-head em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em;color:#e0909c}
+.wx-ref-body{display:grid;gap:10px;padding:18px}
+.wx-ref-row{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #263040;border-radius:12px;background:#10151c;font-size:13px}
+.wx-ref-row small{display:block;margin-top:2px;color:#8e9aab;font-size:11.5px}
+.wx-ref-row>b{margin-left:auto;font-size:11px;letter-spacing:.08em;color:#9fd2ae}
+.wx-ref-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.wx-ref-tag{margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid #3a4452;font-size:11px;color:#c3ccd8}
+.wx-ref-cat{margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8e9aab}
+.wx-ref-embed{padding:13px 14px;border-left:3px solid #8b2635;border-radius:8px;background:#10151c;font-size:13px}
+.wx-ref-embed b{display:block;color:#fff}
+.wx-ref-embed p{margin:4px 0 10px;color:#9aa6b6;font-size:12px;line-height:1.5}
+.wx-ref-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wx-ref-btns span{padding:6px 12px;border-radius:8px;background:#5865f2;color:#fff;font-size:12px;font-weight:700}
+.wx-ref-btns span+span{background:#2b323d;color:#dfe6ef}
+.wx-ref-cmd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#c9d3e0;padding:9px 12px;border-radius:10px;background:#0b0f14;border:1px solid #263040}
+.wx-ref-cmd span{color:#e0909c}
+.wx-ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wx-ref-stats div{padding:11px;border:1px solid #263040;border-radius:12px;background:#10151c;text-align:center}
+.wx-ref-stats b{display:block;font-size:20px;color:#fff}
+.wx-ref-stats small{font-size:11px;color:#8e9aab}
+.wx-ref-save{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#3a1219,#24090e);border:1px solid #8b2635;font-size:13px}
+.wx-ref-save b{font-size:22px;color:#fff}
+.wx-ref-pipe{display:grid;gap:0}
+.wx-ref-pipe .wx-ref-row{position:relative}
+.wx-ref-pipe .wx-ref-row+.wx-ref-row{margin-top:14px}
+.wx-ref-pipe .wx-ref-row+.wx-ref-row::before{content:"";position:absolute;left:19px;top:-14px;height:14px;border-left:2px dashed #3a4452}
+.wx-ref-foot{padding:11px 18px;border-top:1px solid #263040;color:#7f8b9b;font-size:11px}
+</style>
+<script id="wx-services-pro">
+(function(){
+ const root=document.getElementById('wxNexusWorkspace');const modal=root&&root.querySelector('.wx-detail-modal');if(!root||!modal)return;
+ const flow=ul=>'<ol class="wx-flow">'+ul.map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ol>';
+ const steps=[['Talep','Discord üzerinden ihtiyacını ve kapsamı anlat.'],['Teklif','Kapsam, süre ve ücret yazılı netleşir.'],['Kurulum','Onaydan sonra hizmet hazırlanır ve test edilir.'],['Teslim','Kısa kullanım bilgisiyle teslim edilir.']];
+ [['wxNexusDiscordServices'],['wxNexusWebServices']].forEach(([id])=>{const p=document.getElementById(id);if(!p||p.querySelector('.wx-flow'))return;const g=p.querySelector('.wx-service-grid');if(g)g.insertAdjacentHTML('afterend','<h3 class="wx-flow-title" style="margin:26px 0 0;color:#8e9aab;font-size:12px;font-weight:800;letter-spacing:.14em">NASIL İLERLİYORUZ</h3>'+flow(steps));});
+ const row=(c,t,s,r)=>'<div class="wx-ref-row"><span class="wx-ref-dot" style="background:'+c+'"></span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span>'+(r||'')+'</div>';
+ const frame=(title,tag,body)=>'<div class="wx-ref"><div class="wx-ref-head"><i></i><i></i><i></i><b>'+title+'</b><em>'+tag+'</em></div><div class="wx-ref-body">'+body+'</div><div class="wx-ref-foot">Örnek görseldir; gerçek kapsam, isimler ve değerler teklif aşamasında belirlenir.</div></div>';
+ const V={
+  'discord-setup':()=>frame('Sunucu mimarisi','SUNUCU KURULUMU','<div class="wx-ref-cat">KATEGORİLER</div>'+row('#7c8aa0','# duyurular','Yalnızca yönetim yazar')+row('#7c8aa0','# kurallar & karşılama','Yeni üyeler için yönlendirme')+row('#7c8aa0','# destek-talebi','Ticket kanalı')+'<div class="wx-ref-cat">ROLLER</div>'+row('#b94a5b','Yönetici','','<span class="wx-ref-tag">Tam yetki</span>')+row('#6f9bd1','Moderatör','','<span class="wx-ref-tag">Sınırlı yetki</span>')+row('#8aa89a','Üye','','<span class="wx-ref-tag">Standart</span>')),
+  'discord-bot':()=>frame('Ticket ve otomasyon','BOT KURULUMU','<div class="wx-ref-embed"><b>🎫 Destek Merkezi</b><p>Sorunun için aşağıdaki butondan talep oluştur. Ekibimiz en kısa sürede dönüş yapar.</p><div class="wx-ref-btns"><span>Talep Aç</span><span>Sık Sorulanlar</span></div></div><div class="wx-ref-cmd"><span>/</span>ticket kapat <span>neden:</span> çözüldü</div>'+row('#9fd2ae','Otomatik rol','Katılımda “Üye” rolü verilir','<b>AKTİF</b>')+row('#9fd2ae','Log kaydı','Mesaj, rol ve kanal değişiklikleri','<b>AKTİF</b>')+row('#9fd2ae','Karşılama mesajı','Kurallar kanalına yönlendirir','<b>AKTİF</b>')),
+  'discord-moderator':()=>frame('Moderasyon akışı','MODERATÖR DESTEĞİ','<div class="wx-ref-stats"><div><b>7/24</b><small>Planlı vardiya</small></div><div><b>Rapor</b><small>Yönetime özet</small></div><div><b>Sınırlı</b><small>Yetki kapsamı</small></div></div><div class="wx-ref-cat">ÖRNEK İŞLEM KAYDI</div>'+row('#e0b45f','Spam mesaj silindi','Üyeye uyarı gönderildi','<span class="wx-ref-tag">Uyarı</span>')+row('#e0909c','Kural ihlali','Geçici susturma uygulandı','<span class="wx-ref-tag">Timeout</span>')+row('#9fd2ae','Üye sorusu yanıtlandı','Destek kanalına yönlendirildi','<span class="wx-ref-tag">Destek</span>')),
+  'discord-bundle':()=>frame('Komple Discord paketi','%20 İNDİRİM','<div class="wx-ref-pipe">'+row('#7c8aa0','1 · Sunucu kurulumu','Kanallar, roller, kurallar')+row('#5865f2','2 · Bot kurulumu','Ticket, log, otomatik rol')+row('#b94a5b','3 · Moderatör desteği','Vardiya ve raporlama')+'</div><div class="wx-ref-save"><span>Üçü birlikte alındığında<br><small style="color:#c9a2aa">toplam hizmet bedeli üzerinden</small></span><b>%20</b></div>'),
+  'web-hosting':()=>frame('Yayın ortamı','HOSTING KURULUMU','<div class="wx-ref-pipe">'+row('#9fd2ae','Hosting hesabı','Temel ayarlar hazır','<b>HAZIR</b>')+row('#9fd2ae','Dosyalar yüklendi','Site yayın klasöründe','<b>HAZIR</b>')+row('#9fd2ae','SSL / HTTPS','Güvenli bağlantı etkin','<b>AKTİF</b>')+row('#9fd2ae','Erişim testi','Masaüstü ve mobil kontrol','<b>TAMAM</b>')+'</div>'),
+  'web-full':()=>frame('Uçtan uca yayın','TAM KURULUM','<div class="wx-ref-pipe">'+row('#7c8aa0','Alan adı','ornekmarka.com kaydı ve sahiplik')+row('#6f9bd1','DNS','A / CNAME kayıtları yapılandırılır')+row('#8aa89a','Hosting','Dosyalar yüklenir, SSL etkinleşir')+row('#b94a5b','Site yayında','Test edilir ve teslim edilir')+'</div>')
+ };
+ let last='';
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-wx-detail]');if(t)last=t.dataset.wxDetail;},true);
+ new MutationObserver(()=>{if(modal.hidden||!V[last])return;const v=modal.querySelector('#wxDetailVisual');if(v&&v.dataset.wxKey!==last){v.dataset.wxKey=last;v.className='wx-detail-visual';v.innerHTML=V[last]();}}).observe(modal,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{const v=modal.querySelector('#wxDetailVisual');if(modal.hidden&&v)delete v.dataset.wxKey;}).observe(modal,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
 
 </body>
 </html>
