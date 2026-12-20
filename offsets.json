@@ -1,6 +1,6 @@
 {
-  "FakeDataModel": 123456,
-  "ScriptContext": 1008,
-  "InstanceToLuaState": 696,
-  "Luau_Execute": 58726608
+  "TaskSchedulerPointer": 136792776,
+  "ScriptContextOffset": 1088,
+  "InstanceToLuaStateOffset": 696,
+  "Luau_Execute": 60271792
 }
