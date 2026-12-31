@@ -3255,78 +3255,7 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 .wartex-click-feedback{animation:wartexButtonPress .24s ease-out}
 @media(prefers-reduced-motion:reduce){.wartex-modal-enter,.wartex-modal-enter>.modal-box,.wartex-modal-exit,.wartex-modal-exit>.modal-box,.wartex-click-feedback{animation:none!important;transition:none!important}button:active,.wartex-nav-button:active,[role="button"]:active{transform:none}}
 </style>
-<style id="wartex-market-hub-style">
-.wartex-market-hub{max-width:1000px;margin:36px auto 52px;padding:clamp(18px,3vw,30px);border:1px solid rgba(148,163,184,.16);border-radius:22px;background:linear-gradient(145deg,rgba(24,24,30,.97),rgba(11,12,16,.98));box-shadow:0 22px 65px rgba(0,0,0,.2)}
-.wartex-market-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
-.wartex-market-kicker{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:10px;font-weight:900;letter-spacing:.2em}
-.wartex-market-heading h2{margin:9px 0 6px;color:#f8fafc;font-size:clamp(25px,4vw,36px);font-weight:950;letter-spacing:-.045em}
-.wartex-market-heading h2 span{color:#a78bfa}
-.wartex-market-heading p{margin:0;color:#9296a0;font-size:12px;line-height:1.65}
-.wartex-market-heading-mark{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:1px solid rgba(167,139,250,.28);border-radius:18px;background:rgba(139,92,246,.1);color:#c4b5fd;font-size:23px}
-.wartex-market-category-list{display:flex;flex-direction:column;gap:11px}
-.wartex-market-category{display:flex;align-items:center;gap:15px;width:100%;min-height:83px;padding:15px 17px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(100deg,rgba(255,255,255,.045),rgba(255,255,255,.018));color:#f8fafc;text-align:left;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-.wartex-market-category:hover{transform:translateX(4px);border-color:rgba(167,139,250,.48);background:linear-gradient(100deg,rgba(139,92,246,.13),rgba(255,255,255,.025))}
-.wartex-market-category:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
-.wartex-market-category-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:13px;font-size:18px}
-.wartex-market-category-icon.executor{background:rgba(99,102,241,.14);color:#a5b4fc}.wartex-market-category-icon.account{background:rgba(56,189,248,.12);color:#7dd3fc}.wartex-market-category-icon.spoofer{background:rgba(45,212,191,.12);color:#5eead4}.wartex-market-category-icon.vip{background:rgba(251,191,36,.12);color:#fcd34d}
-.wartex-market-category-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}.wartex-market-category-copy strong{font-size:14px;font-weight:900}.wartex-market-category-copy small{color:#9296a0;font-size:11px;line-height:1.5}
-.wartex-market-category-action{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:#c4b5fd;font-size:10px;font-weight:850}
-@media(max-width:560px){.wartex-market-hub{margin:25px auto 38px;padding:17px 13px;border-radius:17px}.wartex-market-heading-mark{display:none}.wartex-market-category{gap:11px;min-height:76px;padding:12px}.wartex-market-category-icon{flex-basis:40px;width:40px;height:40px;font-size:16px}.wartex-market-category-copy strong{font-size:13px}.wartex-market-category-copy small{font-size:10px}.wartex-market-category-action{font-size:0;gap:0}.wartex-market-category-action i{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.wartex-market-category{transition:none}}
-</style>
-<style id="wartex-market-room-style">
-#wartexMarketModal{position:fixed;inset:0;z-index:12000;display:flex;align-items:stretch;justify-content:stretch;padding:0;background:rgba(3,4,8,.96);backdrop-filter:blur(18px)}
-#wartexMarketModal.hidden{display:none}
-.wartex-market-room{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(109,40,217,.16),transparent 35%),#090a0f}
-.wartex-market-room-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(17px,4vw,42px);border-bottom:1px solid rgba(255,255,255,.09);background:rgba(16,17,24,.9)}
-.wartex-market-room-brand{display:flex;align-items:center;gap:13px;min-width:0}
-.wartex-market-room-logo{display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;border:1px solid rgba(167,139,250,.3);border-radius:14px;background:rgba(139,92,246,.13);color:#c4b5fd;font-size:19px}
-.wartex-market-room-brand strong{display:block;color:#fff;font-size:18px;font-weight:950;letter-spacing:.02em}
-.wartex-market-room-brand small{display:block;margin-top:3px;color:#85818f;font-size:9px;font-weight:800;letter-spacing:.2em}
-.wartex-market-room-close{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:#ffffff08;color:#d6d3df}
-.wartex-market-room-body{width:min(100%,1000px);margin:0 auto;padding:clamp(22px,5vw,52px) clamp(16px,4vw,38px) 42px;overflow-y:auto;overscroll-behavior:contain}
-.wartex-market-room-intro{margin-bottom:26px}
-.wartex-market-room-kicker{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:10px;font-weight:900;letter-spacing:.2em}
-.wartex-market-room-intro h2{margin:10px 0 8px;color:#fff;font-size:clamp(30px,5vw,48px);font-weight:950;letter-spacing:-.05em;line-height:1.05}
-.wartex-market-room-intro h2 span{color:#a78bfa}
-.wartex-market-room-intro p{margin:0;color:#9692a0;font-size:12px;line-height:1.7}
-.wartex-market-room-list{display:flex;flex-direction:column;gap:12px}
-.wartex-market-room-item{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:17px 19px;border:1px solid rgba(255,255,255,.09);border-radius:17px;background:linear-gradient(105deg,rgba(28,28,38,.96),rgba(15,16,22,.96));color:#fff;text-align:left;transition:transform .2s,border-color .2s,background .2s;animation:wartexMarketItemIn .38s both}
-.wartex-market-room-item:nth-child(2){animation-delay:.04s}.wartex-market-room-item:nth-child(3){animation-delay:.08s}.wartex-market-room-item:nth-child(4){animation-delay:.12s}
-.wartex-market-room-item:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.45);background:linear-gradient(105deg,rgba(61,42,91,.55),rgba(18,18,26,.98))}
-.wartex-market-room-item:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
-.wartex-market-room-item-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid rgba(167,139,250,.18);border-radius:15px;background:rgba(139,92,246,.1);color:#c4b5fd;font-size:20px}
-.wartex-market-room-item-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
-.wartex-market-room-item-copy strong{font-size:15px;font-weight:900}
-.wartex-market-room-item-copy small{color:#9692a0;font-size:11px;line-height:1.5}
-.wartex-market-room-item-action{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:#c4b5fd;font-size:10px;font-weight:900}
-.wartex-market-room-item.is-soon{cursor:default;border-style:dashed}
-.wartex-market-market-soon{padding:5px 9px;border:1px solid rgba(45,212,191,.2);border-radius:999px;background:rgba(45,212,191,.08);color:#5eead4;font-size:9px;font-weight:900;letter-spacing:.08em}
-@keyframes wartexMarketItemIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.wartex-market-room-head{padding:13px 15px}.wartex-market-room-brand strong{font-size:16px}.wartex-market-room-body{padding-top:27px}.wartex-market-room-item{min-height:86px;padding:13px;gap:11px}.wartex-market-room-item-icon{flex-basis:43px;width:43px;height:43px;font-size:17px}.wartex-market-room-item-copy strong{font-size:13px}.wartex-market-room-item-copy small{font-size:10px}.wartex-market-room-item-action{font-size:0}.wartex-market-room-item-action i{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.wartex-market-room-item{animation:none;transition:none}}
-</style><style id="wartex-market-direct-style">
-#wartexMarketModal{background:rgba(3,4,8,.97);backdrop-filter:blur(18px)}
-#wartexMarketModal.hidden{display:none}
-.wartex-market-room{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(109,40,217,.14),transparent 35%),#090a0f;color:#fff}
-.wartex-market-room-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(17px,4vw,42px);border-bottom:1px solid rgba(255,255,255,.09);background:rgba(16,17,24,.94);flex-shrink:0}
-.wartex-market-room-brand{display:flex;align-items:center;gap:13px}.wartex-market-room-logo{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a78bfa55;border-radius:14px;background:#8b5cf622;color:#c4b5fd;font-size:18px}
-.wartex-market-room-brand strong{display:block;font-size:17px;font-weight:950}.wartex-market-room-brand small{display:block;margin-top:3px;color:#85818f;font-size:9px;letter-spacing:.2em;font-weight:800}
-.wartex-market-room-close{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#ddd}
-.wartex-market-room-body{width:min(100%,1120px);margin:0 auto;padding:clamp(20px,4vw,38px) clamp(14px,3vw,30px) 55px;overflow-y:auto;overscroll-behavior:contain}
-.wartex-market-room-intro{margin-bottom:25px}.wartex-market-room-kicker{color:#a78bfa;font-size:10px;font-weight:900;letter-spacing:.2em}.wartex-market-room-intro h2{margin:9px 0 6px;font-size:clamp(30px,4vw,43px);font-weight:950;letter-spacing:-.04em}.wartex-market-room-intro h2 span{color:#a78bfa}.wartex-market-room-intro p{color:#92909b;font-size:12px}
-.wartex-market-direct-content{display:flex;flex-direction:column;gap:26px}
-.wartex-market-direct-section{width:100%;min-width:0;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:19px;background:linear-gradient(145deg,rgba(24,24,32,.96),rgba(13,14,19,.98));overflow:hidden}
-.wartex-market-direct-title{display:flex;align-items:center;gap:11px;margin:0 0 17px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.09);font-size:17px;font-weight:950;color:#f5f3ff}
-.wartex-market-direct-title i{color:#c4b5fd}
-.wartex-market-direct-section .wartex-executor-detail{max-width:none;max-height:none;overflow:visible}
-.wartex-market-direct-section .modal-box{max-width:none;max-height:none;width:100%;border:0;box-shadow:none;background:transparent}
-.wartex-market-direct-section .wartex-coming-card{margin:0 auto}
-.wartex-market-direct-section .wartex-vip-full-card{width:100%}
-.wartex-market-direct-section .wartex-vip-full-card + .wartex-vip-full-card{margin-top:16px}
-.wartex-market-direct-section .wartex-market-clone-close{display:none}
-@media(max-width:600px){.wartex-market-direct-section{padding:13px;border-radius:15px}.wartex-market-room-head{padding:12px 14px}.wartex-market-room-body{padding-left:11px;padding-right:11px}.wartex-market-direct-content{gap:16px}}
-</style></head>
+</head>
 
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-white">
 
@@ -3451,10 +3380,45 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 
         </button>
 
-        <button type="button" onclick="openModal('wartexMarketModal')"
-                class="wartex-nav-button border border-violet-500/30 bg-violet-500/10 text-violet-200 hover:bg-violet-500/20">
-            <i class="fa-solid fa-store text-violet-300"></i>
-            <span>Market</span>
+        <button onclick="openModal('robloxCategoryModal')"
+                class="hover:bg-zinc-800/60 hover:text-zinc-200
+                       px-3 py-1.5 rounded-lg transition
+                       flex items-center gap-1.5
+                       whitespace-nowrap">
+
+            <i class="fa-solid fa-gamepad text-indigo-400 text-[10px]"></i>
+            <span>Roblox Accounts</span>
+
+        </button>
+
+        <button onclick="openModal('vipDisclaimerModal')"
+                class="hover:bg-zinc-800/60 hover:text-zinc-200
+                       px-3 py-1.5 rounded-lg transition
+                       flex items-center gap-1.5
+                       whitespace-nowrap">
+
+            <i class="fa-solid fa-gem text-amber-400 text-[10px]"></i>
+            <span>VIP Packages</span>
+
+        </button>
+
+        <button onclick="openModal('executorExternalModal')"
+                class="bg-indigo-600/10 hover:bg-indigo-600/20
+                       text-indigo-300 px-3 py-1.5 rounded-lg
+                       transition flex items-center gap-1.5
+                       border border-indigo-500/20
+                       whitespace-nowrap">
+
+            <i class="fa-solid fa-terminal text-indigo-400 text-[10px]"></i>
+            <span>WARTEX Executor</span>
+
+        </button>
+
+        <button type="button" onclick="openModal('spooferCatalogModal')"
+                class="wartex-nav-button wartex-catalog-nav">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Spoofer Kataloğu</span>
+            <span class="wartex-nav-soon">YAKINDA</span>
         </button>
 
         <button onclick="openWartexScriptHub()"
@@ -4109,9 +4073,6 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
   <p>Before using our platform, please review <a href="#purchase-process">How to Purchase?</a> and <a href="#" onclick="openModal('termsModal');return false;">Terms</a> sections.</p>
 </section>
 
-<!-- WARTEX MARKET: Original category content remains in its existing dialogs. -->
-
-
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8
                 max-w-5xl mx-auto mb-12">
 
@@ -4280,21 +4241,7 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
     </div>
 
 </main>
-    <!-- WARTEX MARKET — FULL SCREEN CATEGORY ROOM -->
-<!-- WARTEX MARKET — FULL SCREEN DIRECT CONTENT VIEW -->
-<div id="wartexMarketModal" class="hidden fixed inset-0 z-[12000]">
- <div class="wartex-market-room">
-  <header class="wartex-market-room-head">
-   <div class="wartex-market-room-brand"><span class="wartex-market-room-logo"><i class="fa-solid fa-store"></i></span><div><strong>WARTEX MARKET</strong><small>OFFICIAL STORE</small></div></div>
-   <button type="button" class="wartex-market-room-close" onclick="closeModal('wartexMarketModal')" aria-label="Market'i kapat"><i class="fa-solid fa-xmark"></i></button>
-  </header>
-  <main class="wartex-market-room-body">
-   <div class="wartex-market-room-intro"><span class="wartex-market-room-kicker"><i class="fa-solid fa-layer-group"></i> WARTEX HUB • MARKET</span><h2>Market <span>Ürünleri</span></h2><p>Kategori seçme ekranı yok. Mevcut içerikler doğrudan aşağıda, tek sayfada sıralanır.</p></div>
-   <div id="wartexMarketDirectContent" class="wartex-market-direct-content"></div>
-  </main>
- </div>
-</div>
-<!-- =========================================================
+    <!-- =========================================================
      WARTEX SCRIPT HUB MODAL
 ========================================================= -->
 
@@ -13125,59 +13072,5 @@ main h1,main h2,main h3{text-shadow:none}
 
 
 
-<script id="wartex-market-room-actions">
-function wartexOpenMarketCategory(modalId){
-  closeModal('wartexMarketModal');
-  window.setTimeout(function(){openModal(modalId);},180);
-}
-</script><script id="wartex-market-direct-script">
-(function(){
- function marketSection(title,icon,source){
-   if(!source)return null;
-   const section=document.createElement("section");
-   section.className="wartex-market-direct-section";
-   const heading=document.createElement("h3");
-   heading.className="wartex-market-direct-title";
-   const glyph=document.createElement("i");glyph.className="fa-solid "+icon;
-   heading.append(glyph,document.createTextNode(title));
-   const content=source.cloneNode(true);
-   if(content.removeAttribute)content.removeAttribute("id");
-   content.querySelectorAll("[id]").forEach(function(node){node.removeAttribute("id");});
-   content.querySelectorAll("[onclick]").forEach(function(node){
-     const action=node.getAttribute("onclick")||"";
-     if(/closeModal\(['"](?:vipProductModal|executorExternalModal|spooferCatalogModal|robloxProductModal|robloxRobuxProductModal)['"]\)/.test(action)){
-       node.setAttribute("onclick","event.stopPropagation();");
-       node.setAttribute("aria-label","Market içeriği");
-     }
-   });
-   section.append(heading,content);
-   return section;
- }
- function build(){
-   const target=document.getElementById("wartexMarketDirectContent");
-   if(!target||target.dataset.ready==="yes")return;
-   const specs=[
-     ["VIP Packet","fa-gem",document.querySelector("#vipProductModal > main")],
-     ["Executor","fa-terminal",document.querySelector("#executorExternalModal > .wartex-executor-detail")],
-     ["Spoofer — Yakında","fa-microchip",document.querySelector("#spooferCatalogModal > .wartex-coming-card")],
-     ["Account — Roblox Accounts","fa-gamepad",document.querySelector("#robloxProductModal > .modal-box")],
-     ["Account — Robux Accounts","fa-coins",document.querySelector("#robloxRobuxProductModal > .modal-box")]
-   ];
-   specs.forEach(function(spec){
-     const section=marketSection(spec[0],spec[1],spec[2]);
-     if(section)target.appendChild(section);
-   });
-   target.dataset.ready="yes";
- }
- window.wartexMarketBuildDirectContent=build;
- document.addEventListener("DOMContentLoaded",build);
- const original=window.openModal;
- if(typeof original==="function"){
-   window.openModal=function(modalId){
-     if(modalId==="wartexMarketModal")build();
-     return original.apply(this,arguments);
-   };
- }
-})();
-</script></body>
+</body>
 </html>
