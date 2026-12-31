@@ -13131,45 +13131,53 @@ function wartexOpenMarketCategory(modalId){
   window.setTimeout(function(){openModal(modalId);},180);
 }
 </script><script id="wartex-market-direct-script">
-function wartexMarketStripCloneIds(root){
-  if(root.removeAttribute)root.removeAttribute("id");
-  root.querySelectorAll("[id]").forEach(function(node){node.removeAttribute("id");});
-}
-function wartexMarketMakeSection(title,icon,content){
-  const section=document.createElement("section");
-  section.className="wartex-market-direct-section";
-  const heading=document.createElement("h3");
-  heading.className="wartex-market-direct-title";
-  const glyph=document.createElement("i");glyph.className="fa-solid "+icon;
-  heading.append(glyph,document.createTextNode(title));
-  section.append(heading,content);
-  return section;
-}
-function wartexMarketBuildDirectContent(){
-  const target=document.getElementById("wartexMarketDirectContent");
-  if(!target||target.dataset.ready==="yes")return;
-  const vip=document.querySelector("#vipProductModal main");
-  const executor=document.querySelector("#executorExternalModal .wartex-executor-detail");
-  const spoofer=document.querySelector("#spooferCatalogModal .wartex-coming-card");
-  const accounts=document.querySelector("#robloxCategoryModal .modal-box");
-  const items=[
-    ["VIP Packet","fa-gem",vip],
-    ["Executor","fa-terminal",executor],
-    ["Spoofer — Yakında","fa-microchip",spoofer],
-    ["Account","fa-gamepad",accounts]
-  ];
-  items.forEach(function(item){
-    if(!item[2])return;
-    const clone=item[2].cloneNode(true);
-    wartexMarketStripCloneIds(clone);
-    target.append(wartexMarketMakeSection(item[0],item[1],clone));
-  });
-  target.dataset.ready="yes";
-}
-const wartexMarketOpenOriginal=window.openModal;
-window.openModal=function(modalId){
-  if(modalId==="wartexMarketModal")wartexMarketBuildDirectContent();
-  return wartexMarketOpenOriginal.apply(this,arguments);
-};
+(function(){
+ function marketSection(title,icon,source){
+   if(!source)return null;
+   const section=document.createElement("section");
+   section.className="wartex-market-direct-section";
+   const heading=document.createElement("h3");
+   heading.className="wartex-market-direct-title";
+   const glyph=document.createElement("i");glyph.className="fa-solid "+icon;
+   heading.append(glyph,document.createTextNode(title));
+   const content=source.cloneNode(true);
+   if(content.removeAttribute)content.removeAttribute("id");
+   content.querySelectorAll("[id]").forEach(function(node){node.removeAttribute("id");});
+   content.querySelectorAll("[onclick]").forEach(function(node){
+     const action=node.getAttribute("onclick")||"";
+     if(/closeModal\(['"](?:vipProductModal|executorExternalModal|spooferCatalogModal|robloxProductModal|robloxRobuxProductModal)['"]\)/.test(action)){
+       node.setAttribute("onclick","event.stopPropagation();");
+       node.setAttribute("aria-label","Market içeriği");
+     }
+   });
+   section.append(heading,content);
+   return section;
+ }
+ function build(){
+   const target=document.getElementById("wartexMarketDirectContent");
+   if(!target||target.dataset.ready==="yes")return;
+   const specs=[
+     ["VIP Packet","fa-gem",document.querySelector("#vipProductModal > main")],
+     ["Executor","fa-terminal",document.querySelector("#executorExternalModal > .wartex-executor-detail")],
+     ["Spoofer — Yakında","fa-microchip",document.querySelector("#spooferCatalogModal > .wartex-coming-card")],
+     ["Account — Roblox Accounts","fa-gamepad",document.querySelector("#robloxProductModal > .modal-box")],
+     ["Account — Robux Accounts","fa-coins",document.querySelector("#robloxRobuxProductModal > .modal-box")]
+   ];
+   specs.forEach(function(spec){
+     const section=marketSection(spec[0],spec[1],spec[2]);
+     if(section)target.appendChild(section);
+   });
+   target.dataset.ready="yes";
+ }
+ window.wartexMarketBuildDirectContent=build;
+ document.addEventListener("DOMContentLoaded",build);
+ const original=window.openModal;
+ if(typeof original==="function"){
+   window.openModal=function(modalId){
+     if(modalId==="wartexMarketModal")build();
+     return original.apply(this,arguments);
+   };
+ }
+})();
 </script></body>
 </html>
