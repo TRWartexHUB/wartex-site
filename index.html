@@ -3255,6 +3255,25 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 .wartex-click-feedback{animation:wartexButtonPress .24s ease-out}
 @media(prefers-reduced-motion:reduce){.wartex-modal-enter,.wartex-modal-enter>.modal-box,.wartex-modal-exit,.wartex-modal-exit>.modal-box,.wartex-click-feedback{animation:none!important;transition:none!important}button:active,.wartex-nav-button:active,[role="button"]:active{transform:none}}
 </style>
+<style id="wartex-market-hub-style">
+.wartex-market-hub{max-width:1000px;margin:36px auto 52px;padding:clamp(18px,3vw,30px);border:1px solid rgba(148,163,184,.16);border-radius:22px;background:linear-gradient(145deg,rgba(24,24,30,.97),rgba(11,12,16,.98));box-shadow:0 22px 65px rgba(0,0,0,.2)}
+.wartex-market-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.wartex-market-kicker{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:10px;font-weight:900;letter-spacing:.2em}
+.wartex-market-heading h2{margin:9px 0 6px;color:#f8fafc;font-size:clamp(25px,4vw,36px);font-weight:950;letter-spacing:-.045em}
+.wartex-market-heading h2 span{color:#a78bfa}
+.wartex-market-heading p{margin:0;color:#9296a0;font-size:12px;line-height:1.65}
+.wartex-market-heading-mark{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:1px solid rgba(167,139,250,.28);border-radius:18px;background:rgba(139,92,246,.1);color:#c4b5fd;font-size:23px}
+.wartex-market-category-list{display:flex;flex-direction:column;gap:11px}
+.wartex-market-category{display:flex;align-items:center;gap:15px;width:100%;min-height:83px;padding:15px 17px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(100deg,rgba(255,255,255,.045),rgba(255,255,255,.018));color:#f8fafc;text-align:left;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.wartex-market-category:hover{transform:translateX(4px);border-color:rgba(167,139,250,.48);background:linear-gradient(100deg,rgba(139,92,246,.13),rgba(255,255,255,.025))}
+.wartex-market-category:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.wartex-market-category-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:13px;font-size:18px}
+.wartex-market-category-icon.executor{background:rgba(99,102,241,.14);color:#a5b4fc}.wartex-market-category-icon.account{background:rgba(56,189,248,.12);color:#7dd3fc}.wartex-market-category-icon.spoofer{background:rgba(45,212,191,.12);color:#5eead4}.wartex-market-category-icon.vip{background:rgba(251,191,36,.12);color:#fcd34d}
+.wartex-market-category-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}.wartex-market-category-copy strong{font-size:14px;font-weight:900}.wartex-market-category-copy small{color:#9296a0;font-size:11px;line-height:1.5}
+.wartex-market-category-action{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:#c4b5fd;font-size:10px;font-weight:850}
+@media(max-width:560px){.wartex-market-hub{margin:25px auto 38px;padding:17px 13px;border-radius:17px}.wartex-market-heading-mark{display:none}.wartex-market-category{gap:11px;min-height:76px;padding:12px}.wartex-market-category-icon{flex-basis:40px;width:40px;height:40px;font-size:16px}.wartex-market-category-copy strong{font-size:13px}.wartex-market-category-copy small{font-size:10px}.wartex-market-category-action{font-size:0;gap:0}.wartex-market-category-action i{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.wartex-market-category{transition:none}}
+</style>
 </head>
 
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-white">
@@ -3380,45 +3399,10 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
 
         </button>
 
-        <button onclick="openModal('robloxCategoryModal')"
-                class="hover:bg-zinc-800/60 hover:text-zinc-200
-                       px-3 py-1.5 rounded-lg transition
-                       flex items-center gap-1.5
-                       whitespace-nowrap">
-
-            <i class="fa-solid fa-gamepad text-indigo-400 text-[10px]"></i>
-            <span>Roblox Accounts</span>
-
-        </button>
-
-        <button onclick="openModal('vipDisclaimerModal')"
-                class="hover:bg-zinc-800/60 hover:text-zinc-200
-                       px-3 py-1.5 rounded-lg transition
-                       flex items-center gap-1.5
-                       whitespace-nowrap">
-
-            <i class="fa-solid fa-gem text-amber-400 text-[10px]"></i>
-            <span>VIP Packages</span>
-
-        </button>
-
-        <button onclick="openModal('executorExternalModal')"
-                class="bg-indigo-600/10 hover:bg-indigo-600/20
-                       text-indigo-300 px-3 py-1.5 rounded-lg
-                       transition flex items-center gap-1.5
-                       border border-indigo-500/20
-                       whitespace-nowrap">
-
-            <i class="fa-solid fa-terminal text-indigo-400 text-[10px]"></i>
-            <span>WARTEX Executor</span>
-
-        </button>
-
-        <button type="button" onclick="openModal('spooferCatalogModal')"
-                class="wartex-nav-button wartex-catalog-nav">
-            <i class="fa-solid fa-microchip"></i>
-            <span>Spoofer Kataloğu</span>
-            <span class="wartex-nav-soon">YAKINDA</span>
+        <button type="button" onclick="document.getElementById('wartex-market')?.scrollIntoView({behavior:'smooth',block:'start'})"
+                class="wartex-nav-button border border-violet-500/30 bg-violet-500/10 text-violet-200 hover:bg-violet-500/20">
+            <i class="fa-solid fa-store text-violet-300"></i>
+            <span>Market</span>
         </button>
 
         <button onclick="openWartexScriptHub()"
@@ -4071,6 +4055,41 @@ button:active,.wartex-nav-button:active,[role="button"]:active{transform:scale(.
   <h1>WARTEX HUB — ROBLOX FREE SCRIPT HUB &amp; FREE EXECUTOR</h1>
   <p><strong>WARTEX HUB provides Roblox free scripts, Roblox script hub resources, free executor resources and Roblox free spoofer tools.</strong></p>
   <p>Before using our platform, please review <a href="#purchase-process">How to Purchase?</a> and <a href="#" onclick="openModal('termsModal');return false;">Terms</a> sections.</p>
+</section>
+
+<!-- WARTEX MARKET: Original category content remains in its existing dialogs. -->
+<section id="wartex-market" class="wartex-market-hub scroll-mt-8" aria-labelledby="wartexMarketHeading">
+  <div class="wartex-market-heading">
+    <div>
+      <span class="wartex-market-kicker"><i class="fa-solid fa-store"></i> WARTEX HUB</span>
+      <h2 id="wartexMarketHeading">MARKET <span>KATEGORİLERİ</span></h2>
+      <p>Aradığın bölümü seç. Mevcut ürün ve açıklama içerikleri aynen korunmuştur.</p>
+    </div>
+    <div class="wartex-market-heading-mark" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></div>
+  </div>
+
+  <div class="wartex-market-category-list">
+    <button type="button" class="wartex-market-category" onclick="openModal('executorExternalModal')">
+      <span class="wartex-market-category-icon executor"><i class="fa-solid fa-terminal"></i></span>
+      <span class="wartex-market-category-copy"><strong>Executor</strong><small>WARTEX Executor ve mevcut executor içerikleri</small></span>
+      <span class="wartex-market-category-action">Kategoriyi aç <i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+    <button type="button" class="wartex-market-category" onclick="openModal('robloxCategoryModal')">
+      <span class="wartex-market-category-icon account"><i class="fa-solid fa-gamepad"></i></span>
+      <span class="wartex-market-category-copy"><strong>Account</strong><small>Roblox Accounts ve mevcut hesap kategorileri</small></span>
+      <span class="wartex-market-category-action">Kategoriyi aç <i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+    <button type="button" class="wartex-market-category" onclick="openModal('spooferCatalogModal')">
+      <span class="wartex-market-category-icon spoofer"><i class="fa-solid fa-microchip"></i></span>
+      <span class="wartex-market-category-copy"><strong>Spoofer</strong><small>Spoofer kataloğundaki mevcut içerikler</small></span>
+      <span class="wartex-market-category-action">Kategoriyi aç <i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+    <button type="button" class="wartex-market-category" onclick="openModal('vipDisclaimerModal')">
+      <span class="wartex-market-category-icon vip"><i class="fa-solid fa-gem"></i></span>
+      <span class="wartex-market-category-copy"><strong>VIP Packages</strong><small>Mevcut VIP paketleri ve paket ayrıntıları</small></span>
+      <span class="wartex-market-category-action">Kategoriyi aç <i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+  </div>
 </section>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8
